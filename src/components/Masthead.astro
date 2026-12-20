@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { nav } from './nav';
+
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+
+<header class="masthead">
+  <div class="masthead-top label">
+    <span>{site.role}</span>
+    <span>Edition {year} · {site.location}</span>
+  </div>
+  <nav class="masthead-nav" aria-label="Main">
+    <a class="home" href="/">{site.name}</a>
+    <ul>
+      {
+        nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>
+              {n.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

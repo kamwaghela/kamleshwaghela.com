@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Chapter from '../components/Chapter.astro';
+import { about, site } from '../data/site';
+
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<Base title="About" description={`About ${site.name}.`}>
+  <header class="page-head">
+    <span class="label">About</span>
+    <h1>Hello, I'm {site.name.split(' ')[0]}.</h1>
+    <p class="dek">{site.role}, based in {site.location}.</p>
+  </header>
+
+  <Chapter num={1} title="In brief">
+    <div class="prose">
+      {about.map((para) => <p>{para}</p>)}
+    </div>
+  </Chapter>
+
+  <Chapter num={2} title="Find me">
+    <ul class="link-row">
+      <li><a href={site.links.linkedin} {...ext}>LinkedIn ↗</a></li>
+      {site.links.github && <li><a href={site.links.github} {...ext}>GitHub ↗</a></li>}
+      {site.links.email && <li><a href={`mailto:${site.links.email}`}>{site.links.email}</a></li>}
+      {site.links.resume && <li><a href={site.links.resume}>Résumé (PDF)</a></li>}
+    </ul>
+  </Chapter>
+</Base>

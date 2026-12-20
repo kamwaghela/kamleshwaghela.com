@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Chapter from '../components/Chapter.astro';
+import { now, site } from '../data/site';
+
+const updated = new Date(now.updated).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<Base title="Now" description={`What ${site.name} is focused on right now.`}>
+  <header class="page-head">
+    <span class="label">Now · Updated {updated}</span>
+    <h1>What I'm doing now</h1>
+    <p class="dek">A short note on where my attention is at the moment.</p>
+  </header>
+  <Chapter num={1} title="Focus">
+    <ol class="now-list">
+      {now.items.map((i) => <li>{i}</li>)}
+    </ol>
+  </Chapter>
+</Base>

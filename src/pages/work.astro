@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Chapter from '../components/Chapter.astro';
+import JobList from '../components/JobList.astro';
+import { work, credentials, site } from '../data/site';
+---
+
+<Base title="Experience" description={`Career history of ${site.name}.`}>
+  <header class="page-head">
+    <span class="label">Experience</span>
+    <h1>Where I've worked</h1>
+    <p class="dek">The roles I've held, and what changed because I was there.</p>
+  </header>
+
+  <Chapter num={1} title="Roles">
+    <JobList jobs={work} detailed />
+  </Chapter>
+
+  <Chapter num={2} title="Education & certifications">
+    <ol class="entries">
+      {
+        credentials.map((c) => (
+          <li class="entry">
+            <span class="entry-when label">{c.year}</span>
+            <div>
+              <h3>{c.title}</h3>
+              <p class="entry-org">{c.issuer}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Chapter>
+</Base>

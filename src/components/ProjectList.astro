@@ -1,0 +1,33 @@
+---
+import type { Project } from '../data/site';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<ol class="pieces">
+  {
+    projects.map((p, i) => (
+      <li class="piece">
+        <a href={`/projects/${p.slug}/`}>
+          <span class="piece-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            <ul class="tags">
+              {p.tags.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <span class="piece-meta label">
+            {p.year}
+            {p.status && <> · {p.status}</>} <span class="piece-arrow accent">→</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>

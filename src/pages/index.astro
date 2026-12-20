@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Chapter from '../components/Chapter.astro';
+import JobList from '../components/JobList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { site, work, projects, skills, expertise, testimonials, stats } from '../data/site';
+
+let n = 0;
+const next = () => ++n;
+---
+
+<Base>
+  <section class="opening">
+    <div class="opening-grid">
+      <div>
+        <span class="label">Portfolio</span>
+        <h1>{site.name}</h1>
+        <p class="dek">{site.tagline}</p>
+      </div>
+      <aside class="status" aria-label="At a glance">
+        <span class="label">At a glance</span>
+        <dl>
+          <dt class="label">Role</dt>
+          <dd>{site.role}</dd>
+          <dt class="label">Based in</dt>
+          <dd>{site.location}</dd>
+          {
+            site.available && (
+              <>
+                <dt class="label">Status</dt>
+                <dd>
+                  <span class="dot" aria-hidden="true" />
+                  {site.availableText}
+                </dd>
+              </>
+            )
+          }
+          {
+            stats.slice(0, 1).map((s) => (
+              <>
+                <dt class="label">Experience</dt>
+                <dd>
+                  {s.value} {s.label}
+                </dd>
+              </>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <Chapter num={next()} title="Practice">
+    <ul class="practice">
+      {
+        expertise.map((e, i) => (
+          <li>
+            <span class="label">{String.fromCharCode(97 + i)}.</span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Chapter>
+
+  <Chapter num={next()} title="Selected projects" more={{ href: '/projects/', label: 'All projects' }}>
+    <ProjectList projects={projects.slice(0, 3)} />
+  </Chapter>
+
+  <Chapter num={next()} title="Experience" more={{ href: '/work/', label: 'Full history' }}>
+    <JobList jobs={work.slice(0, 3)} />
+  </Chapter>
+
+  <Chapter num={next()} title="Skills">
+    <dl class="skillset">
+      {
+        skills.map((g) => (
+          <div>
+            <dt class="label">{g.group}</dt>
+            <dd>{g.items.join(', ')}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Chapter>
+
+  {
+    testimonials.length > 0 && (
+      <Chapter num={next()} title="Recommendations">
+        <div class="quotes">
+          {testimonials.map((t) => (
+            <figure class="pull">
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption>
+                — <cite>{t.name}</cite>, {t.role}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Chapter>
+    )
+  }
+</Base>

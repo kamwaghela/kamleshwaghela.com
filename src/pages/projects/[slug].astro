@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import { projects, type Project } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({ params: { slug: project.slug }, props: { project, index } }));
+}
+
+const { project, index } = Astro.props as { project: Project; index: number };
+const num = String(index + 1).padStart(2, '0');
+---
+
+<Base title={project.title} description={project.summary}>
+  <header class="page-head">
+    <span class="label"><a href="/projects/">Projects</a> / {num}</span>
+    <h1>{project.title}</h1>
+    <p class="dek">{project.summary}</p>
+    <dl class="facts">
+      <div><dt class="label">Year</dt><dd>{project.year}</dd></div>
+      {project.status && <div><dt class="label">Status</dt><dd>{project.status}</dd></div>}
+      <div><dt class="label">Focus</dt><dd>{project.tags.join(', ')}</dd></div>
+    </dl>
+  </header>
+
+  <Chapter num={1} title="The problem">
+    <p>{project.problem}</p>
+    <figure class="figure">
+      <div class="figure-art"><span>Fig. 1 — add a diagram or screenshot</span></div>
+      <figcaption class="mono">Fig. 1. Replace with an image of the work: a diagram, a screenshot or a chart.</figcaption>
+    </figure>
+  </Chapter>
+
+  <Chapter num={2} title="What I did">
+    <ol class="now-list">
+      {project.approach.map((a) => <li>{a}</li>)}
+    </ol>
+  </Chapter>
+
+  <Chapter num={3} title="The result">
+    <p class="result">{project.result}</p>
+    {
+      project.link && (
+        <a class="cta" href={project.link.href} target="_blank" rel="noopener">
+          {project.link.label} ↗
+        </a>
+      )
+    }
+  </Chapter>
+</Base>

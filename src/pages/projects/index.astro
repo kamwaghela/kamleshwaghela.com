@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { projects, site } from '../../data/site';
+---
+
+<Base title="Projects" description={`Projects and case studies by ${site.name}.`}>
+  <header class="page-head">
+    <span class="label">Projects</span>
+    <h1>Case studies</h1>
+    <p class="dek">For each one: the problem, what I did, and what came of it.</p>
+  </header>
+  <Chapter num={1} title="Index">
+    <ProjectList projects={projects} />
+  </Chapter>
+</Base>

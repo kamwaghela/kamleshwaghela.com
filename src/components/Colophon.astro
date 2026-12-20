@@ -1,0 +1,55 @@
+---
+import { site } from '../data/site';
+import { nav } from './nav';
+
+const { links } = site;
+const year = new Date().getFullYear();
+const ext = { target: '_blank', rel: 'noopener' };
+---
+
+<footer class="colophon" id="contact">
+  <div class="colophon-grid">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>
+        Open to new roles, consulting and collaborations.
+        {
+          links.email ? (
+            <>
+              Write to <a href={`mailto:${links.email}`}>{links.email}</a>.
+            </>
+          ) : (
+            <>
+              The quickest way to reach me is a <a href={links.linkedin} {...ext}>message on LinkedIn</a>.
+            </>
+          )
+        }
+      </p>
+    </div>
+    <div>
+      <span class="label">Sections</span>
+      <ul>
+        <li><a href="/">Home</a></li>
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href}>{n.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <span class="label">Elsewhere</span>
+      <ul>
+        <li><a href={links.linkedin} {...ext}>LinkedIn ↗</a></li>
+        {links.github && <li><a href={links.github} {...ext}>GitHub ↗</a></li>}
+        {links.resume && <li><a href={links.resume}>Résumé (PDF)</a></li>}
+      </ul>
+    </div>
+  </div>
+  <div class="colophon-base label">
+    <span>© {year} {site.name}</span>
+    <span>Built with Astro · Hosted on GitHub Pages</span>
+  </div>
+</footer>
