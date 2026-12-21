@@ -1,7 +1,7 @@
 """Convert the canvas artboards (.dc.html) into static pages for the Astro site.
 
 Usage: python dc_to_site.py <canvas_project_dir> <repo_dir>
-Writes src/designs/{home,postcode-lookup,now}.html, which the Astro pages import raw.
+Writes src/designs/{home,projects,postcode-lookup,now}.html, which the Astro pages import raw.
 """
 import re
 import sys
@@ -17,6 +17,7 @@ LINKS = [
     ('href="Main.dc.html"', 'href="/"'),
     ('href="CaseStudy.dc.html"', 'href="/projects/postcode-lookup/"'),
     ('href="Now.dc.html"', 'href="/now/"'),
+    ('href="Projects.dc.html"', 'href="/projects/"'),
     ('href="#work"', 'href="/#work"'),
     ('href="#projects"', 'href="/#projects"'),
 ]
@@ -75,6 +76,11 @@ pages = {
         "CaseStudy.dc.html",
         "Postcode Lookup · Kamlesh Waghela",
         "Case study: Postcode Lookup, a full-stack Python app with 384 tests gating every deploy.",
+    ),
+    "projects.html": convert(
+        "Projects.dc.html",
+        "Projects · Kamlesh Waghela",
+        "Projects by Kamlesh Waghela: Postcode Lookup and Objectory.",
     ),
     "now.html": convert(
         "Now.dc.html",
