@@ -22,7 +22,7 @@ ul,ol{padding:0;list-style:none}
 .pg{--paper:#F6F2E9;--card:#FBF9F4;--line:#E9E3D6;--muted:#625A4E;--rose:#A3443C;
   min-height:100vh;color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:32px;font-optical-sizing:auto;
   background-color:var(--paper);
-  position:relative;--grid-solid:590px;
+  position:relative;--grid-solid:400px;
   background-size:24px 24px;background-position:center top}
 /* graph-paper grid only behind the top panel, fading to plain paper below */
 .pg::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--grid-solid) + 160px);pointer-events:none;z-index:0;
@@ -121,6 +121,31 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .fd-tools .hot dt{color:var(--rose)}
 .fd-tools .hot dd b{font-weight:500;color:var(--rose)}
 
+/* learning path */
+.lp{max-width:880px}
+.lp-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:18px}
+.lp-track::before,.lp-track::after{content:"";position:absolute;left:10%;top:15px;height:2px}
+.lp-track::before{right:10%;background:#D8CFBE}
+.lp-track::after{width:40%;background:var(--rose)}
+.lp-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 6px 12px;margin:0;background:none;border:0;border-bottom:3px solid transparent;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.lp-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--card);display:grid;place-items:center;margin-bottom:8px;transition:transform .15s,box-shadow .15s}
+.lp-step.done .lp-dot{background:var(--ink)}
+.lp-step.done .lp-dot::after{content:"✓";color:var(--card);font-size:14px;line-height:1}
+.lp-step.now .lp-dot{border-color:var(--rose);box-shadow:0 0 0 5px var(--accent)}
+.lp-step.now .lp-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--rose)}
+.lp-step.next .lp-dot,.lp-step.goal .lp-dot{border-style:dashed;border-color:#8E8473}
+.lp-no,.lp-st{font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lp-name{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:18px;letter-spacing:.04em;font-weight:500}
+.lp-step.now .lp-st{color:var(--rose)}
+.lp-step:hover .lp-dot{transform:scale(1.1)}
+.lp-step[aria-selected="true"]{border-bottom-color:var(--ink)}
+.lp-step:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lp-panels{background:var(--card);border:1px solid var(--ink)}
+.lp-panel{padding:16px 22px 18px}
+.lp-panel[hidden]{display:none}
+.lp-panel h3{margin:2px 0 4px;font-size:24px;line-height:32px;font-weight:400;letter-spacing:-.01em}
+.lp-kicker{font-size:11px}
+
 /* home sections below the fold */
 .now-list li{display:grid;grid-template-columns:40px minmax(0,1fr) 110px;column-gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .now-list li > .mono:first-child{line-height:32px}
@@ -148,7 +173,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
 
 @media (max-width:760px){
-  .pg{--grid-solid:820px}
+  .pg{--grid-solid:575px}
   .pg{font-size:18px;line-height:30px}
   .wrap{padding:0 18px}
   .row{display:block}
@@ -177,6 +202,13 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .flow li + li::before{content:"↓";left:50%;top:-24px;transform:translateX(-50%)}
   .stats .num{font-size:26px;line-height:32px}
   .stats{column-gap:12px}
+  .lp-track{grid-template-columns:1fr;margin-top:12px}
+  .lp-track::before,.lp-track::after{display:none}
+  .lp-step{flex-direction:row;align-items:center;gap:12px;padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}
+  .lp-step[aria-selected="true"]{border-bottom:2px solid var(--ink)}
+  .lp-dot{width:24px;height:24px;margin:0;flex:none}
+  .lp-name{flex:1}
+  .lp-panels{margin-top:12px}
   .fd-head{grid-template-columns:1fr}
   .fd-stat{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
   .fd-stat .num{font-size:52px;line-height:52px}
@@ -225,10 +257,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
       <dl>
         <div style="padding: 18px 0 14px"><dt>Name</dt><dd class="nm" style="font-size: 44px; line-height: 48px; letter-spacing: -0.02em">Kamlesh Waghela</dd></div>
         <div><dt>Subject</dt><dd style="font-size: 22px; font-style: italic">From SDET to AI engineering, testing at the core</dd></div>
-        <div><dt>Location</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">London, UK</dd></div>
-        <div><dt>Certified</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">ISTQB CTFL · ISTQB CT-GenAI</dd></div>
-        <div><dt>In progress</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">ISTQB CT-AI</dd></div>
-        <div class="last" style="padding-bottom: 36px"><dt>Next</dt><dd class="mono st" style="letter-spacing: .06em; text-transform: none; font-size: 13px; padding-right: 168px">Cambridge PACE AI Engineering Career Accelerator, from Feb 2027</dd></div>
+        <div class="last" style="padding-bottom: 36px"><dt>Location</dt><dd class="mono st" style="letter-spacing: .06em; text-transform: none; font-size: 13px; padding-right: 168px">London, UK</dd></div>
       </dl>
       <span class="hole" aria-hidden="true"></span>
       <span class="stamp" aria-hidden="true">Filed<br>Winter · 2026</span>
@@ -238,6 +267,34 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
     </nav>
   </div>
 </header>
+
+<!-- Learning path -->
+<section id="path" class="row" style="padding-top: 72px">
+  <div class="side">
+    <h2 class="mono mu" style="font-weight: 400"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Learning path</h2>
+    <p class="mono mu" style="padding-left: 20px">Step 3 of 5</p>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <div class="lp" id="lp">
+      <p class="mono mu">From testing to AI engineering · select a step</p>
+      <div class="lp-track" role="tablist" aria-label="Learning path steps">
+        <button type="button" class="lp-step done" role="tab" id="lp-t1" aria-controls="lp-p1" aria-selected="false" tabindex="-1"><span class="lp-dot" aria-hidden="true"></span><span class="lp-no">01</span><span class="lp-name">ISTQB CTFL</span><span class="lp-st">Passed</span></button>
+        <button type="button" class="lp-step done" role="tab" id="lp-t2" aria-controls="lp-p2" aria-selected="false" tabindex="-1"><span class="lp-dot" aria-hidden="true"></span><span class="lp-no">02</span><span class="lp-name">ISTQB CT-GenAI</span><span class="lp-st">Passed</span></button>
+        <button type="button" class="lp-step now" role="tab" id="lp-t3" aria-controls="lp-p3" aria-selected="true" tabindex="0" data-current><span class="lp-dot" aria-hidden="true"></span><span class="lp-no">03</span><span class="lp-name">ISTQB CT-AI</span><span class="lp-st">In progress</span></button>
+        <button type="button" class="lp-step next" role="tab" id="lp-t4" aria-controls="lp-p4" aria-selected="false" tabindex="-1"><span class="lp-dot" aria-hidden="true"></span><span class="lp-no">04</span><span class="lp-name">Cambridge PACE</span><span class="lp-st">Feb 2027</span></button>
+        <button type="button" class="lp-step goal" role="tab" id="lp-t5" aria-controls="lp-p5" aria-selected="false" tabindex="-1"><span class="lp-dot" aria-hidden="true"></span><span class="lp-no">05</span><span class="lp-name">AI engineer</span><span class="lp-st">Goal</span></button>
+      </div>
+      <div class="lp-panels">
+        <div class="lp-panel" role="tabpanel" id="lp-p1" aria-labelledby="lp-t1" hidden><p class="lp-kicker mono">01 · Passed · 2012</p><h3>ISTQB Certified Tester, Foundation Level</h3><p>The grounding in test design, techniques and process that everything since has been built on.</p></div>
+        <div class="lp-panel" role="tabpanel" id="lp-p2" aria-labelledby="lp-t2" hidden><p class="lp-kicker mono">02 · Passed</p><h3>ISTQB Certified Tester, Testing with Generative AI</h3><p>Using generative AI in testing work, and understanding its risks and limits.</p></div>
+        <div class="lp-panel" role="tabpanel" id="lp-p3" aria-labelledby="lp-t3"><p class="lp-kicker mono rose">03 · In progress</p><h3>ISTQB Certified Tester, AI Testing</h3><p>Testing AI-based systems themselves: their data, their models, and the quality characteristics that make them trustworthy.</p></div>
+        <div class="lp-panel" role="tabpanel" id="lp-p4" aria-labelledby="lp-t4" hidden><p class="lp-kicker mono">04 · Starts February 2027</p><h3>Cambridge PACE AI Engineering Career Accelerator</h3><p>Building AI systems hands-on, as the next step from testing them.</p></div>
+        <div class="lp-panel" role="tabpanel" id="lp-p5" aria-labelledby="lp-t5" hidden><p class="lp-kicker mono">05 · Goal</p><h3>AI engineering, testing at the core</h3><p>Build AI systems, and the evaluations that prove they work.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Hero -->
 <section class="row" style="padding-top: 72px; padding-bottom: 96px">
@@ -628,6 +685,39 @@ function heroMini(canvas, src) {
   return { play, stop() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); } };
 }
 
+/* learningPath — makes the home page's Learning Path an accessible tab list.
+   Click a step, or use the arrow, Home and End keys, to show its details.
+   The current step (data-current) is selected on load. Works without JS too:
+   the HTML already shows the current step. */
+function learningPath(root) {
+  if (!root || root.__lp) return;
+  root.__lp = true;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
+  function select(i, focus) {
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (panels[j]) panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (step) { select((i + step + tabs.length) % tabs.length, true); e.preventDefault(); }
+      else if (e.key === 'Home') { select(0, true); e.preventDefault(); }
+      else if (e.key === 'End') { select(tabs.length - 1, true); e.preventDefault(); }
+    });
+  });
+  var cur = -1;
+  tabs.forEach(function (t, i) { if (t.hasAttribute('data-current')) cur = i; });
+  select(cur < 0 ? 0 : cur, false);
+}
+
+learningPath(document.getElementById('lp'));
 (function () {
   var cv = document.getElementById('mini'), btn = document.getElementById('reveal');
   if (!cv) return;
