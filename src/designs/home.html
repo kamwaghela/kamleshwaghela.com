@@ -55,29 +55,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .tp-stats > div{padding:12px 0 10px;border-bottom:1px solid var(--line)}
 .tp-stats dt{font-size:34px;line-height:40px;letter-spacing:-.02em}
 .tp-stats dd{margin:2px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--muted)}
-.tp{margin:64px 0 0;max-width:940px;background:var(--card);border:1px solid var(--ink)}
-.tp-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--ink)}
-.tp-head .mono{font-size:11px;line-height:20px}
-.tp-body{display:grid;grid-template-columns:200px minmax(0,1fr)}
-.tp-spine{background:var(--ink);color:var(--card);padding:18px 16px}
-.tp-st{font-size:22px;line-height:28px;letter-spacing:-.01em}
-.tp-sd{margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:16px;letter-spacing:.04em;opacity:.7}
-.tp-c{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
-.tp-c li{font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:20px;letter-spacing:.02em;padding:1px 8px;border:1px solid #C9BBA6;border-radius:3px;background:var(--paper);white-space:nowrap}
-.tp-spine .tp-c{margin-top:16px}
-.tp-spine .tp-c li{background:transparent;border-color:rgba(251,249,244,.35);color:var(--card)}
-.tp-layers{padding:0;margin:0;list-style:none}
-.tp-layers > li{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:10px 16px;border-bottom:1px solid var(--line);transition:background .15s}
-.tp-layers > li:last-child{border-bottom:0}
-.tp-layers > li:hover{background:#F3EEE4}
-.tp-l{font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tp-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin:0}
-.tp-foot > div{padding:10px 16px 12px}
-.tp-foot > div + div{border-left:1px solid var(--line)}
-.tp-foot dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.tp-foot dd{margin:4px 0 0;font-size:15px;line-height:21px}
-.tp-cap{padding:10px 16px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:18px;color:var(--muted)}
-.tp-cap b{font-weight:500;color:var(--ink)}
+
+.tw{margin-top:64px;max-width:940px;border-top:3px double var(--ink)}
+.tw-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0 6px}
+.tw-head h3{font-weight:500;font-size:12px}
+.tw-row{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:32px;padding:18px 0 20px;border-top:1px solid var(--line)}
+.tw-row > p:last-child{font-size:20px;line-height:34px;max-width:68ch}
+.tw-l{font-size:11px !important;line-height:18px !important;padding-top:7px}
+.tk{font-family:'IBM Plex Mono',monospace;font-size:.78em;letter-spacing:.01em;padding:1px 5px;border-radius:2px;background:#ECE5D7;white-space:nowrap}
 
 /* index tabs */
 .tabs{display:flex;gap:6px;padding-left:24px;max-width:768px}
@@ -199,14 +184,11 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
 
 @media (max-width:760px){
-  .tp{margin-top:48px}
+  .tw{margin-top:48px}
+  .tw-row{grid-template-columns:1fr;row-gap:6px;padding:14px 0 16px}
+  .tw-row > p:last-child{font-size:18px;line-height:31px}
+  .tw-l{padding-top:0}
   .tp-stats dt{font-size:28px;line-height:34px}
-  .tp-body{grid-template-columns:1fr}
-  .tp-layers > li{grid-template-columns:1fr;row-gap:6px}
-  .tp-foot{grid-template-columns:1fr 1fr}
-  .tp-foot > div:nth-child(3){border-left:0}
-  .tp-foot > div:nth-child(n+3){border-top:1px solid var(--line)}
-  .tp-c li{white-space:normal}
   .pg{--grid-solid:575px}
   .pg{font-size:18px;line-height:30px}
   .wrap{padding:0 18px}
@@ -364,33 +346,25 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
         </div>
       </figure>
     </div>
-    <figure class="tp" aria-labelledby="tp-title">
-      <div class="tp-head"><span id="tp-title" class="mono">Fig. 1 · Technical profile</span><span class="mono mu">Home Office · BRP · ARC · HOTD</span></div>
-      <div class="tp-body">
-        <div class="tp-spine">
-          <p class="tp-st">Testing at the core</p>
-          <p class="tp-sd">The tools I test every layer with</p>
-          <ul class="tp-c"><li>Cucumber BDD</li><li>Serenity</li><li>Selenium WebDriver</li><li>TestNG</li><li>JUnit</li><li>Postman</li><li>SoapUI</li><li>SQL</li></ul>
-        </div>
-        <ol class="tp-layers" aria-label="The stack, top to bottom">
-          <li><span class="tp-l">Cloud · AWS</span><ul class="tp-c"><li>EC2</li><li>S3</li><li>SQS</li><li>RDS</li><li>IAM</li><li>KMS</li><li>Step Functions</li><li>Auto Scaling</li><li>Elastic Load Balancing</li><li>AWS CLI</li></ul></li>
-          <li><span class="tp-l">Infrastructure as code</span><ul class="tp-c"><li>Terraform</li><li>Packer</li><li>Ansible</li><li>Docker</li><li>Kubernetes</li></ul></li>
-          <li><span class="tp-l">Config &amp; secrets</span><ul class="tp-c"><li>Consul</li><li>Consul Template</li><li>Vault</li></ul></li>
-          <li><span class="tp-l">Integration</span><ul class="tp-c"><li>Oracle SOA Suite</li><li>Spring Boot</li><li>JBoss Fuse</li><li>Apache CXF</li><li>ActiveMQ</li><li>Grails</li><li>OpenLDAP</li><li>Talend</li></ul></li>
-          <li><span class="tp-l">Servers &amp; OS</span><ul class="tp-c"><li>WebLogic</li><li>Tomcat</li><li>NGINX</li><li>Apache HTTP Server</li><li>RHEL 6 &amp; 8</li><li>CentOS 7</li><li>Alpine</li></ul></li>
-          <li><span class="tp-l">Data</span><ul class="tp-c"><li>Oracle Database</li><li>PostgreSQL</li><li>Oracle GoldenGate</li></ul></li>
-          <li><span class="tp-l">Observability</span><ul class="tp-c"><li>Elasticsearch</li><li>Logstash</li><li>Kibana</li><li>Grafana</li><li>Dynatrace</li><li>Splunk</li><li>Log4j</li><li>Logback</li></ul></li>
-          <li><span class="tp-l">Delivery</span><ul class="tp-c"><li>Git</li><li>Bitbucket</li><li>Jenkins</li><li>Maven</li><li>Nexus</li><li>ServiceNow</li></ul></li>
-        </ol>
+    <section class="tw" aria-labelledby="tw-title">
+      <div class="tw-head"><h3 id="tw-title" class="mono">Technical profile</h3><span class="mono mu">Testing at the core</span></div>
+      <div class="tw-row">
+        <p class="tw-l mono mu">Home Office<br>2014 – now</p>
+        <p>I test the integration layer behind three Home Office products: BRP, ARC and HOTD. The services run on <span class="tk">Oracle SOA Suite</span>, <span class="tk">JBoss Fuse</span> and <span class="tk">Spring Boot</span>, pass messages over <span class="tk">ActiveMQ</span>, and keep their data in <span class="tk">Oracle</span> and <span class="tk">PostgreSQL</span>. I write the tests for them as <span class="tk">Cucumber</span> and <span class="tk">Serenity</span> suites in <span class="tk">Java</span> and <span class="tk">Groovy</span>, check the APIs with <span class="tk">Postman</span> and <span class="tk">SoapUI</span>, and run it all through <span class="tk">Jenkins</span>.</p>
       </div>
-      <dl class="tp-foot">
-        <div><dt>Languages</dt><dd>Java · Groovy · Shell · SQL · XML · JSON</dd></div>
-        <div><dt>IDEs</dt><dd>IntelliJ IDEA · Eclipse · JDeveloper · SQL Developer</dd></div>
-        <div><dt>Earlier</dt><dd>Selenium Grid · HP Quality Center · UFT · JIRA · SQL Server · EDI, OFTP2, AS2</dd></div>
-        <div><dt>Now</dt><dd>GenAI in testing (CT-GenAI ✓) · AI testing (CT-AI) · multi-agent tooling (Objectory)</dd></div>
-      </dl>
-      <figcaption class="tp-cap"><b>Fig. 1:</b> The stack I work across at the Home Office, top to bottom, with the testing tools that run through all of it.</figcaption>
-    </figure>
+      <div class="tw-row">
+        <p class="tw-l mono mu">The move<br>to AWS</p>
+        <p>We're now moving that platform from Oracle SOA to AWS serverless: <span class="tk">Step Functions</span>, <span class="tk">SQS</span>, <span class="tk">S3</span> and <span class="tk">RDS</span>, built with <span class="tk">Terraform</span>, <span class="tk">Packer</span> and <span class="tk">Ansible</span>, with secrets in <span class="tk">Vault</span> and monitoring in <span class="tk">Splunk</span>, <span class="tk">Dynatrace</span> and the <span class="tk">ELK</span> stack. Testing it means testing the infrastructure as well as the code.</p>
+      </div>
+      <div class="tw-row">
+        <p class="tw-l mono mu">Before<br>2004 – 2014</p>
+        <p>At Maersk and Hotels4u.com I designed browser automation frameworks with <span class="tk">Selenium WebDriver</span>, <span class="tk">JUnit</span>, <span class="tk">TestNG</span> and <span class="tk">Maven</span>, and <span class="tk">SoapUI</span> suites for REST and SOAP services. One of them tested a Maersk booking system used in more than 50 countries.</p>
+      </div>
+      <div class="tw-row">
+        <p class="tw-l mono rose">Next<br>AI</p>
+        <p>I'm bringing the same habits to AI. I've passed ISTQB CT-GenAI, I'm studying for CT-AI, and I'm building Objectory, which uses five agents to take a web page through seven stages to a validated Page Object Model framework.</p>
+      </div>
+    </section>
   </div>
 </section>
 
