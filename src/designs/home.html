@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamlesh Waghela · From SDET to AI engineering</title>
+<meta name="description" content="Kamlesh Waghela, an SDET in London moving into AI engineering, with testing at the core.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<style>
+body{margin:0;background:#F6F2E9}
+*{box-sizing:border-box}
+p,h1,h2,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+.pg{--paper:#F6F2E9;--card:#FBF9F4;--line:#E9E3D6;--muted:#625A4E;--rose:#A3443C;
+  min-height:100vh;color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:32px;font-optical-sizing:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:24px 24px;background-position:center top}
+.wrap{max-width:1200px;margin:0 auto;padding:0;position:relative}
+.wrap::before{content:"";position:absolute;left:216px;top:0;bottom:0;width:1px;background:#C9BBA6}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:24px;letter-spacing:.1em;text-transform:uppercase}
+.mu{color:var(--muted)}
+.row{display:grid;grid-template-columns:216px 1px minmax(0,1fr);column-gap:0}
+.side{padding-right:24px}
+.vr{background:transparent}
+.main{padding-left:48px}
+.tick{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* catalogue card */
+.card{position:relative;background:var(--card);border:3px double var(--ink);padding:0 24px;max-width:768px;
+  box-shadow:0 1px 0 rgba(30,36,51,.05),0 10px 18px -14px rgba(30,36,51,.35)}
+.card dl > div{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+.card dl > div:last-child{border-bottom:0}
+.card dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card dd{min-width:0}
+.hole{position:absolute;left:50%;bottom:10px;width:12px;height:12px;margin-left:-6px;border:1px solid #C9BBA6;border-radius:50%;background:var(--paper)}
+.stamp{position:absolute;right:28px;bottom:22px;transform:rotate(-9deg);border:2px solid var(--rose);outline:1px solid var(--rose);outline-offset:3px;border-radius:4px;padding:4px 12px;color:var(--rose);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:16px;letter-spacing:.16em;text-transform:uppercase;text-align:center;opacity:.9}
+
+/* index tabs */
+.tabs{display:flex;gap:6px;padding-left:24px;max-width:768px}
+.tabs a{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:6px 16px 8px;background:var(--card);border:1px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;position:relative;margin-top:-1px;color:var(--ink);transition:background .15s, padding .15s}
+.tabs a:hover{background:#F7E6E3;padding-bottom:12px}
+.tabs a[aria-current]{padding-bottom:12px;box-shadow:inset 0 -4px 0 var(--accent)}
+.tabs a[aria-current]::before{content:"";position:absolute;left:0;right:0;top:-3px;height:4px;background:var(--card)}
+
+/* headline + refs */
+mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);padding:0 .06em}
+.refs{display:flex;flex-wrap:wrap;gap:12px}
+.ref{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:22px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  padding:0 10px 0 0;border:1px solid var(--ink);background:var(--card);border-radius:3px;transition:background .15s}
+.ref sup{font-size:11px;line-height:22px;vertical-align:0;padding:0 7px;border-right:1px solid var(--ink);background:var(--ink);color:var(--card)}
+.ref:hover{background:#F7E6E3}
+.ref:hover .arr{transform:translateX(3px)}
+.arr{display:inline-block;transition:transform .15s}
+
+/* photo */
+.tape:hover{opacity:1;transform:rotate(-3deg) translateY(-1px)}
+.tape:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.print{position:relative;background:#fff;padding:12px 12px 40px;transform:rotate(2.2deg);box-shadow:0 1px 0 rgba(30,36,51,.06),0 12px 20px -16px rgba(30,36,51,.45)}
+.tape{position:absolute;top:-16px;left:50%;width:120px;height:32px;margin-left:-60px;background:var(--accent);opacity:.92;transform:rotate(-5deg);z-index:1;border:0;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;line-height:32px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transition:transform .15s,opacity .15s;
+  clip-path:polygon(0 8%,4% 0,9% 10%,14% 0,20% 6%,80% 6%,86% 0,91% 9%,96% 0,100% 8%,100% 92%,96% 100%,91% 90%,86% 100%,80% 94%,20% 94%,14% 100%,9% 91%,4% 100%,0 92%)}
+.pcap{position:absolute;left:12px;right:12px;bottom:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:24px;letter-spacing:0;white-space:nowrap;color:var(--muted)}
+.pcap b{font-weight:500;color:var(--ink)}
+
+/* featured project card */
+.feat{position:relative;background:var(--card);border:3px double var(--ink);max-width:768px;padding:0 24px 20px;
+  box-shadow:0 1px 0 rgba(30,36,51,.05),0 10px 18px -14px rgba(30,36,51,.35)}
+.feat-top{display:flex;justify-content:space-between;align-items:center;height:36px;border-bottom:1px solid var(--ink)}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.live i{display:block;width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px var(--accent)}
+.flow{display:flex;align-items:stretch;margin-top:24px}
+.flow li{flex:1 1 0;min-width:0;position:relative;border:1px solid var(--ink);background:#fff;padding:8px 6px;text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:18px;color:var(--ink)}
+.flow li + li{margin-left:30px}
+.flow li + li::before{content:"→";position:absolute;left:-23px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.flow small{display:block;font-size:10.5px;line-height:16px;color:var(--muted)}
+.flow .hot{border:2px solid var(--rose);box-shadow:inset 0 -4px 0 var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin-top:24px;border-top:1px solid var(--line)}
+.stats p{padding-top:12px}
+.stats .num{display:block;font-size:34px;line-height:40px;letter-spacing:-0.02em}
+.stats .lab{display:block;font-size:11px}
+.feat-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.ref.plain{padding:0 10px}.feat-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 32px;align-items:end;padding:24px 0 6px}
+.feat-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:20px}
+.feat-stat{border-left:1px solid var(--line);padding-left:32px}
+.feat-stat .num{display:block;font-size:88px;line-height:84px;letter-spacing:-.04em;color:var(--rose)}
+.feat-stat .mono{display:block;margin-top:6px;font-size:11px;line-height:16px}
+
+/* featured card: option D (architecture + toolbox) */
+.fd-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;padding:16px 0 14px}
+.fd-head h3{margin:0;font-size:34px;line-height:40px;font-weight:400;letter-spacing:-.025em}
+.fd-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:10px}
+.fd-links .mono{font-size:11.5px}
+.fd-stat{display:flex;align-items:center;gap:12px;border-left:1px solid var(--line);padding-left:28px}
+.fd-stat .num{font-size:64px;line-height:64px;letter-spacing:-.04em;color:var(--rose)}
+.fd-stat .mono{font-size:10.5px;line-height:15px}
+.fd-arch{margin:0;border-top:1px solid var(--ink);padding-top:12px}
+.fd-arch svg{display:block;width:100%;height:auto}
+.fd-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin:12px 0 0;border-top:1px solid var(--ink)}
+.fd-tools > div{display:grid;grid-template-columns:84px minmax(0,1fr);padding:7px 0;border-bottom:1px solid var(--line)}
+.fd-tools dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fd-tools dd{margin:0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:20px}
+.fd-tools .hot{grid-column:1/-1;background:#F7E6E3;padding-left:8px;padding-right:8px;border-bottom:1px solid var(--rose)}
+.fd-tools .hot dt{color:var(--rose)}
+.fd-tools .hot dd b{font-weight:500;color:var(--rose)}
+
+/* home sections below the fold */
+.now-list li{display:grid;grid-template-columns:40px minmax(0,1fr) 110px;column-gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.now-list li > .mono:first-child{line-height:32px}
+.now-list b{font-weight:500}
+.now-list .tag-now{font-size:10.5px;line-height:32px;text-align:right}
+.roles{max-width:666px;margin-left:214px;border-left:1px solid var(--rule,#C9BBA6);padding-left:20px;border-bottom:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:17px;line-height:26px;border-top:1px dotted #C9BBA6}
+.roles li:first-child{border-top:0}
+.roles .mono{font-size:11px;letter-spacing:.06em;text-transform:none;white-space:nowrap}
+.h2{font-size:34px;line-height:48px;font-weight:400;letter-spacing:-.015em}
+.rose{color:var(--rose)}
+.main a:hover{color:var(--rose)}
+.disp{display:grid;grid-template-columns:40px minmax(0,1fr);padding:12px 0;border-bottom:1px dotted #C9BBA6}
+.disp .mono{line-height:32px}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr) 170px;column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.job .when{font-size:11px;letter-spacing:.06em;text-transform:none;padding-top:4px}
+.role{display:block;font-weight:400;font-size:24px;line-height:32px}
+.org{display:block;font-style:italic;color:var(--muted)}
+.what{display:block;margin-top:4px}
+.metric .num{display:block;font-size:36px;line-height:40px;color:var(--rose);letter-spacing:-.02em}
+.metric .mono{display:block;font-size:11px;letter-spacing:.06em;text-transform:none}
+.proj{display:grid;grid-template-columns:96px minmax(0,1fr) 110px;column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.proj > .mono:first-child{padding-top:4px}
+.proj .st{text-align:right;font-size:11px;padding-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
+
+@media (max-width:760px){
+  .pg{font-size:18px;line-height:30px}
+  .wrap{padding:0 18px}
+  .row{display:block}
+  .vr{display:none}
+  .wrap::before{display:none}
+  .side{padding:0 0 8px}
+  .main{padding-left:0}
+  .ruler{display:none !important}
+  .card{padding:0 16px}
+  .card dl > div{grid-template-columns:1fr;padding:10px 0}
+  .stamp{right:16px;bottom:22px;font-size:10px;line-height:14px;padding:3px 8px}
+  .st{padding-right:0 !important}
+  .last{padding-bottom:84px !important}
+  .nm{font-size:34px !important;line-height:40px !important}
+  .no{display:none}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;padding-left:12px;scrollbar-width:none}
+  .tabs a{flex:none}
+  .hero-grid{display:block !important}
+  .photo{margin:56px auto 0 !important;max-width:260px}
+  .pcap{font-size:9.5px}
+  .note{display:none}
+  .h1{font-size:36px !important;line-height:48px !important}
+  .feat{padding:0 16px 16px}
+  .flow{flex-direction:column}
+  .flow li + li{margin-left:0;margin-top:28px}
+  .flow li + li::before{content:"↓";left:50%;top:-24px;transform:translateX(-50%)}
+  .stats .num{font-size:26px;line-height:32px}
+  .stats{column-gap:12px}
+  .fd-head{grid-template-columns:1fr}
+  .fd-stat{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}
+  .fd-stat .num{font-size:52px;line-height:52px}
+  .fd-arch{overflow-x:auto}
+  .fd-arch svg{min-width:640px}
+  .fd-tools{grid-template-columns:1fr}
+  .fd-tools > div{grid-template-columns:76px minmax(0,1fr)}
+  .fd-tools > div[style]{border-bottom:1px solid var(--line) !important}
+  .feat-body{grid-template-columns:1fr}
+  .feat-stat{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:baseline;gap:14px}
+  .feat-stat .num{font-size:56px;line-height:56px}
+  .job,.proj{grid-template-columns:1fr;row-gap:4px}
+  .now-list li{grid-template-columns:32px minmax(0,1fr)}
+  .now-list .tag-now{grid-column:2;text-align:left;line-height:20px}
+  .roles{margin-left:0;padding-left:14px}
+  .roles li{flex-direction:column;gap:0}
+  .proj .st{text-align:left}
+  .h2{font-size:28px;line-height:36px}
+}
+</style>
+
+<div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
+
+<!-- ruler along the top edge -->
+<svg class="ruler" aria-hidden="true" width="100%" height="24" style="display: block">
+  <defs><pattern id="tk" width="24" height="24" patternUnits="userSpaceOnUse" x="0"><path d="M0.5 0V7" stroke="#B9AD99" stroke-width="1"/></pattern>
+  <pattern id="tk5" width="120" height="24" patternUnits="userSpaceOnUse" x="0"><path d="M0.5 0V13" stroke="#8E8473" stroke-width="1"/></pattern></defs>
+  <rect width="100%" height="24" fill="url(#tk)"/><rect width="100%" height="24" fill="url(#tk5)"/>
+</svg>
+
+<div class="wrap">
+
+<!-- Masthead -->
+<header class="row" style="padding-top: 48px">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Issue 01</p>
+    <p class="mono mu" style="padding-left: 20px">Winter 2026</p>
+    <p class="note mono" style="margin-top: 168px; padding-left: 20px; font-size: 11px; color: #8E8473; letter-spacing: .06em; text-transform: none">ref. card 001<br>filed London</p>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; height: 36px; border-bottom: 1px solid var(--ink)">
+        <span class="mono mu" style="font-size: 11px">Catalogue card · Portfolio</span>
+        <span class="mono no" style="font-size: 11px">No. 001</span>
+      </div>
+      <dl>
+        <div style="padding: 18px 0 14px"><dt>Name</dt><dd class="nm" style="font-size: 44px; line-height: 48px; letter-spacing: -0.02em">Kamlesh Waghela</dd></div>
+        <div><dt>Subject</dt><dd style="font-size: 22px; font-style: italic">From SDET to AI engineering, testing at the core</dd></div>
+        <div><dt>Location</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">London, UK</dd></div>
+        <div><dt>Certified</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">ISTQB CTFL · ISTQB CT-GenAI</dd></div>
+        <div><dt>In progress</dt><dd class="mono" style="letter-spacing: .06em; text-transform: none; font-size: 13px">ISTQB CT-AI</dd></div>
+        <div class="last" style="padding-bottom: 36px"><dt>Next</dt><dd class="mono st" style="letter-spacing: .06em; text-transform: none; font-size: 13px; padding-right: 168px">Cambridge PACE AI Engineering Career Accelerator, from Feb 2027</dd></div>
+      </dl>
+      <span class="hole" aria-hidden="true"></span>
+      <span class="stamp" aria-hidden="true">Filed<br>Winter · 2026</span>
+    </div>
+    <nav aria-label="Main" class="tabs">
+      <a href="/#work" aria-current="page">Work</a><a href="/#projects">Projects</a><a href="#">About</a><a href="/now/">Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="row" style="padding-top: 72px; padding-bottom: 96px">
+  <div class="side">
+    <h2 class="mono mu" style="font-weight: 400"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Introduction</h2>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <p class="mono mu">Kamlesh Waghela · SDET → AI engineering</p>
+    <h1 class="h1" style="margin-top: 24px; font-size: 58px; line-height: 72px; font-weight: 400; letter-spacing: -0.022em; max-width: 880px">I've spent my career making sure software works. Now I'm doing the same <mark>for AI</mark>.</h1>
+    <ul class="refs" aria-label="Contact" style="margin-top: 36px">
+      <li><a class="ref" href="#"><sup>1</sup>Email <span class="arr">→</span></a></li>
+      <li><a class="ref" href="https://github.com/kamwaghela"><sup>2</sup>GitHub <span class="arr">→</span></a></li>
+      <li><a class="ref" href="https://www.linkedin.com/in/kamleshwaghela/"><sup>3</sup>LinkedIn <span class="arr">→</span></a></li>
+      <li><a class="ref" href="#"><sup>4</sup>More about me <span class="arr">→</span></a></li>
+    </ul>
+    <div class="hero-grid" style="display: grid; grid-template-columns: minmax(0, 1fr) 288px; column-gap: 128px; margin-top: 48px; align-items: start">
+      <div style="max-width: 60ch">
+        <p>I'm an SDET in London. Most recently I built [what you built, and for whom]. Before that I [earlier role and what you worked on].</p>
+        <p style="margin-top: 16px">[What you're doing now: the Cambridge PACE accelerator, and the kind of AI engineering work you want to do next.]</p>
+      </div>
+      <figure class="photo" style="position: relative; margin-top: 8px">
+        <div class="print">
+          <button type="button" class="tape" id="reveal" aria-label="Reveal my photo with the animation">reveal me</button>
+          <canvas id="mini" role="img" aria-label="A blank plate that, when revealed, is split into tokens, passed through attention layers and decoded into my photo." style="display: block; width: 100%; aspect-ratio: 4 / 5; background: #2C3539; cursor: pointer"></canvas>
+          <figcaption class="pcap"><b>Fig. 0:</b> Me, reconstructed from 80 tokens</figcaption>
+        </div>
+        <div class="note" aria-hidden="true" style="position: absolute; left: -124px; top: 132px; width: 112px">
+          <p style="font-style: italic; font-size: 18px; line-height: 24px; color: var(--muted)">that's me</p>
+          <svg width="104" height="44" viewBox="0 0 112 44" fill="none" style="display: block; margin-top: 2px"><path d="M6 4C18 30 56 40 100 26" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/><path d="M90 20L101 26L91 33" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Featured project -->
+<section class="row" style="padding-bottom: 96px" aria-labelledby="feat-title">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Featured</p>
+    <p class="mono mu" style="padding-left: 20px">Specimen No. 01</p>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <article class="feat" style="max-width: 936px">
+  <div class="feat-top">
+    <span class="mono mu" style="font-size: 11px">Featured project · No. 01</span>
+    <span class="mono live" style="font-size: 11px"><i aria-hidden="true"></i>Live</span>
+  </div>
+  <div class="fd-head">
+    <div>
+      <h3 id="feat-title">Postcode Lookup</h3>
+      <p style="margin-top: 2px; font-size: 19px; line-height: 28px">Any UK postcode → its ward, district, constituency and a map.</p>
+      <p class="fd-links"><a class="ref" href="https://postcode-ui.onrender.com/">Open the app ↗</a><a class="mono" href="/projects/postcode-lookup/">Read the write-up →</a></p>
+    </div>
+    <p class="fd-stat"><span class="num">384</span><span class="mono mu">tests gate<br>every deploy</span></p>
+  </div>
+
+  <figure class="fd-arch">
+    <svg viewBox="0 0 900 252" role="img" aria-label="Architecture. You reach the Streamlit web app over HTTPS; Streamlit calls FastAPI with REST and a JWT; FastAPI reads PostgreSQL and verifies Google sign-in tokens; Streamlit signs in with Google. Streamlit, FastAPI and PostgreSQL run on Render. In GitLab, CI lints and runs 384 tests, builds Docker images, and deploy hooks ship them to Render. On your PC, the ONSPD loader reads the ONS file and loads PostgreSQL." font-family="IBM Plex Mono, monospace" fill="none">
+      <defs>
+        <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#1E2433"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#A3443C"/></marker>
+        <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#9A9184"/></marker>
+      </defs>
+      <g stroke="#B9AD99" stroke-dasharray="5 4" stroke-width="1">
+        <rect x="146" y="2" width="310" height="72" rx="8"/>
+        <rect x="146" y="92" width="494" height="96" rx="8" fill="#F4EFE5"/>
+        <rect x="664" y="2" width="234" height="186" rx="8"/>
+      </g>
+      <g fill="#625A4E" font-size="9.5" letter-spacing="1.1"><text x="154" y="14">GITLAB</text><text x="154" y="104">RENDER</text><text x="672" y="14">YOUR PC</text></g>
+      <g stroke-width="1.3">
+        <path d="M98 140H156" stroke="#1E2433" marker-end="url(#ai)"/>
+        <path d="M270 140H326" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
+        <path d="M440 140H502" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
+        <path d="M270 44H326" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+        <path d="M385 64V110" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+        <path d="M780 64V116" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+        <path d="M710 140H630" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+        <path d="M215 160V202" stroke="#9A9184" marker-end="url(#ag)"/>
+        <path d="M385 166V226H274" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
+      </g>
+      <g fill="#625A4E" font-size="9.5" text-anchor="middle">
+        <text x="127" y="133">HTTPS</text><text x="298" y="132" fill="#A3443C">REST+JWT</text><text x="471" y="132" fill="#A3443C">SQL</text>
+        <text x="298" y="37">build</text><text x="392" y="91" text-anchor="start">deploy hooks</text><text x="788" y="94" text-anchor="start">read</text><text x="650" y="132">load</text>
+        <text x="208" y="187" text-anchor="end">sign in</text><text x="330" y="219" fill="#A3443C">verify token</text>
+      </g>
+      <g stroke="#1E2433" stroke-width="1.2" fill="#FFFFFF">
+        <rect x="2" y="120" width="96" height="40" rx="5"/>
+        <rect x="160" y="120" width="110" height="40" rx="5"/>
+        <rect x="330" y="114" width="110" height="52" rx="5" stroke="#A3443C" stroke-width="2.2"/>
+        <rect x="506" y="120" width="120" height="40" rx="5"/>
+        <rect x="160" y="24" width="110" height="40" rx="5"/>
+        <rect x="330" y="24" width="110" height="40" rx="5"/>
+        <rect x="710" y="24" width="140" height="40" rx="5"/>
+        <rect x="710" y="120" width="140" height="40" rx="5"/>
+        <rect x="160" y="206" width="110" height="40" rx="5"/>
+      </g>
+      <g fill="#EFEAE0"><rect x="8" y="131" width="18" height="18" rx="3"/><rect x="166" y="131" width="18" height="18" rx="3"/><rect x="512" y="131" width="18" height="18" rx="3"/><rect x="166" y="35" width="18" height="18" rx="3"/><rect x="336" y="35" width="18" height="18" rx="3"/><rect x="716" y="35" width="18" height="18" rx="3"/><rect x="716" y="131" width="18" height="18" rx="3"/><rect x="166" y="217" width="18" height="18" rx="3"/></g>
+      <rect x="336" y="122" width="18" height="18" rx="3" fill="#A3443C"/>
+      <g font-size="8.5" font-weight="500" text-anchor="middle" fill="#1E2433"><text x="17" y="143">YO</text><text x="175" y="143">ST</text><text x="521" y="143">PG</text><text x="175" y="47">CI</text><text x="345" y="47">DK</text><text x="725" y="47">ON</text><text x="725" y="143">PD</text><text x="175" y="229">G</text><text x="345" y="134" fill="#FFFFFF">FA</text></g>
+      <g font-size="11" fill="#1E2433"><text x="32" y="137">You</text><text x="190" y="137">Streamlit</text><text x="360" y="134" fill="#A3443C" font-weight="500">FastAPI</text><text x="536" y="137">PostgreSQL</text><text x="190" y="41">GitLab CI</text><text x="360" y="41">Docker</text><text x="740" y="41">ONSPD</text><text x="740" y="137">ONSPD loader</text><text x="190" y="223">Google</text></g>
+      <g font-size="8.5" fill="#625A4E"><text x="32" y="151">browser</text><text x="190" y="151">web app</text><text x="337" y="152">REST API</text><text x="337" y="162">checks every call</text><text x="512" y="155">postcodes · users</text><text x="166" y="59">lint · 384 tests</text><text x="360" y="55">api + ui images</text><text x="740" y="55">ons postcode file</text><text x="740" y="151">pandas script</text><text x="190" y="237">openid connect</text></g>
+    </svg>
+  </figure>
+
+  <dl class="fd-tools" aria-label="Toolbox: 22 technologies">
+    <div class="hot"><dt>Testing</dt><dd><b>pytest · pytest-bdd · Playwright · Allure Report · Testcontainers · Ruff</b></dd></div>
+    <div><dt>Frontend</dt><dd>Streamlit · pydeck maps</dd></div>
+    <div><dt>Backend</dt><dd>Python 3.13 · FastAPI · Pydantic · Swagger UI</dd></div>
+    <div><dt>Data</dt><dd>PostgreSQL · pandas</dd></div>
+    <div><dt>Security</dt><dd>Google sign-in · Argon2 · PyJWT</dd></div>
+    <div style="border-bottom: 0"><dt>Delivery</dt><dd>Docker · GitLab · Render</dd></div>
+    <div style="border-bottom: 0"><dt>Tools</dt><dd>VS Code · Claude Code</dd></div>
+  </dl>
+</article>
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work" class="row" style="padding-bottom: 96px">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Work</p>
+    <p class="mono mu" style="padding-left: 20px">Section I</p>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <h2 class="h2">Where I've worked</h2>
+    <p style="margin-top: 8px; max-width: 62ch; color: var(--muted)">Twenty-two years in testing, from UAT to automation frameworks, across government, travel and global shipping.</p>
+    <ol style="margin-top: 20px; max-width: 880px; border-top: 1px solid var(--ink)">
+      <li class="job"><span class="mono mu when">May 2014 – Present<br>London</span><span><b class="role">Automation Test Analyst <span class="mu" style="font-size: 18px">(Contract)</span></b><span class="org">The Home Office</span><span class="what">Automation testing on a service-oriented (SOA) programme, across XML and JSON services.</span></span><span class="metric"><span class="num">12 yrs</span><span class="mono mu">and counting</span></span></li>
+      <li class="job"><span class="mono mu when">Aug 2013 – May 2014<br>Egham</span><span><b class="role">Automation Test Analyst</b><span class="org">Hotels4u.com</span><span class="what">Built browser and web-service automation frameworks (Selenium WebDriver, SoapUI) for an eCommerce rebrand, run in CI on Jenkins.</span></span><span></span></li>
+      <li class="job" style="border-bottom: 0"><span class="mono mu when">Jan 2004 – Aug 2013<br>London · Liverpool</span><span><b class="role">Maersk Group</b><span class="org">9 years 8 months, six roles</span><span class="what">From test analyst to automation: Selenium automation for a booking system used by 15,000+ people in 50+ countries, and EU customs compliance testing across 27 countries.</span></span><span class="metric"><span class="num">15,000+</span><span class="mono mu">booking-system users</span></span></li>
+    </ol>
+    <ol class="roles" aria-label="Roles at Maersk Group">
+      <li><span>Automation Test Analyst</span><span class="mono mu">Sep 2011 – Aug 2013</span></li>
+      <li><span>Agile Business and Integration Test Analyst</span><span class="mono mu">Jan 2011 – Sep 2011</span></li>
+      <li><span>Agile UAT Test Analyst</span><span class="mono mu">Mar 2010 – Dec 2010</span></li>
+      <li><span>Technical Test Analyst</span><span class="mono mu">Jan 2010 – Mar 2010</span></li>
+      <li><span>CRM Test Analyst</span><span class="mono mu">Jun 2008 – Dec 2009</span></li>
+      <li><span>Test Analyst</span><span class="mono mu">Jan 2004 – Jun 2008</span></li>
+    </ol>
+    <p style="margin-top: 20px"><a class="ref plain" href="https://www.linkedin.com/in/kamleshwaghela/">Full work history on LinkedIn <span class="arr">↗</span></a></p>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="row" style="padding-bottom: 96px">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Projects</p>
+    <p class="mono mu" style="padding-left: 20px">Section II</p>
+  </div>
+  <div class="vr"></div>
+  <div class="main">
+    <h2 class="h2">Projects and research</h2>
+    <ol style="margin-top: 20px; max-width: 880px; border-top: 1px solid var(--ink)">
+      <li class="proj"><span class="mono">No. 01</span><span><b class="role">Postcode Lookup</b><span class="what">Any UK postcode → ward, district, constituency and a map. 384 tests gate every deploy.</span><span class="links"><a href="/projects/postcode-lookup/">Read the write-up →</a><a href="https://postcode-ui.onrender.com/">Open the app ↗</a></span></span><span class="mono rose st">Live</span></li>
+      <li class="proj"><span class="mono">No. 02</span><span><b class="role">[Project name]</b><span class="what">[One line: the question it answers, and what you found.]</span></span><span class="mono mu st">[Status]</span></li>
+      <li class="proj"><span class="mono">No. 03</span><span><b class="role">[Project name]</b><span class="what">[One line: what it does and who it's for.]</span></span><span class="mono mu st">[Status]</span></li>
+    </ol>
+    <p style="margin-top: 20px"><a class="ref plain" href="#">All projects <span class="arr">→</span></a></p>
+  </div>
+</section>
+
+<!-- Colophon + footer -->
+<footer class="row" style="border-top: 3px double var(--ink)">
+  <p class="side mono mu" style="padding-top: 14px; padding-bottom: 40px">Colophon</p>
+  <div class="vr"></div>
+  <div class="main mono mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 40px; text-transform: none; letter-spacing: .04em">
+    <span>Set in Newsreader and IBM Plex Mono. Built with Astro.</span>
+    <span><a href="#">Email</a> · <a href="https://github.com/kamwaghela">GitHub</a> · <a href="https://www.linkedin.com/in/kamleshwaghela/">LinkedIn</a> · © 2026 Kamlesh Waghela</span>
+  </div>
+</footer>
+
+
+
+</div>
+</div>
+
+<script>
+/* heroMini — the short version of the hero animation, sized for a 4:5 photo slot.
+   Blank input → grey tokens → embedding cloud → 3 attention layers (tokens take on colour) → decode → the photo.
+   The photo appears only at the end; each token's colour comes from its own patch (drawImage).
+   Starts as a blank plate; call .play() (e.g. from a "reveal me" button) to run it once and hold on the photo.
+   Usage: const run = heroMini(canvasElement, 'profile.jpg'); run.play();  Clicking the canvas replays. */
+function heroMini(canvas, src) {
+  const ctx = canvas.getContext('2d');
+  const COLS = 8, ROWS = 10, N = COLS * ROWS;
+  const INK = '#1E2433', CR = '#D7193A', SL = '#4A6584', PAPER = '#EFEAE0', GUN = '#2C3539'; // gunmetal = the blank input
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ---- TIMING (seconds): tweak here ----
+  const T = {
+    scan: [0.35, 1.25], grid: [1.15, 1.65], lift: [1.65, 1.95],          // 01 input
+    toCloud: 1.95, toCloudSpread: 0.4, toCloudDur: 0.8, cloudEnd: 4.2,     // 02 tokens → 03 embed
+    toStack: 4.2, toStackSpread: 0.3, toStackDur: 0.55, layers: [4.9, 7.3], // 04 attend
+    decode: 7.35, decSpread: 0.45, decDur: 0.6,                              // 05 decode
+    res: [8.45, 8.8, 9.1], resFade: 0.2, scan2: [9.05, 9.5], total: 13
+  };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const eo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+  const eio = p => p <= 0 ? 0 : p >= 1 ? 1 : p < .5 ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2;
+  const back = (p, s = 1.5) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+  let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const img = new Image();
+  let ready = false, raf = 0, start = performance.now(), W = 0, H = 0, dpr = 1, alive = true;
+  const crop = { x: 0, y: 0, w: 1, h: 1 };
+  const lv = [1, 2, 4].map(m => { const c = document.createElement('canvas'); c.width = COLS * m; c.height = ROWS * m; return c; });
+
+  // ---- tokens: position, a rough region label for the cloud, staggers ----
+  const tok = [];
+  for (let i = 0; i < N; i++) {
+    const r = Math.floor(i / COLS), c = i % COLS, fx = (c + .5) / COLS, fy = (r + .5) / ROWS;
+    const k = (fy > 0.66 || (fy > 0.58 && (fx < 0.22 || fx > 0.78))) ? 2 : (fx < 0.24 || fx > 0.76) ? 0 : 1; // 0 sky · 1 face · 2 fabric
+    const C = [[-0.55, -0.35, 0.2], [0.05, -0.05, -0.35], [0.45, 0.4, 0.2]][k];
+    tok.push({ r, c, k, p: [C[0] + (rnd() - .5) * .36, C[1] + (rnd() - .5) * .36, C[2] + (rnd() - .5) * .36],
+      s1: T.toCloud + (i / (N - 1)) * T.toCloudSpread, s2: T.toStack + rnd() * T.toStackSpread, lag: rnd() * 0.35,
+      s3: T.decode + rnd() * T.decSpread, jx: (rnd() - .5) * 0.18, g: 196 + ((rnd() * 40) | 0) });
+  }
+  const order = tok.map((_, i) => i).sort((a, b) => tok[a].k - tok[b].k || a - b);
+  order.forEach((i, rank) => { tok[i].cx = rank / (N - 1); });
+  const pairs = []; for (let n = 0; n < 14; n++) pairs.push([(rnd() * N) | 0, (rnd() * N) | 0]);
+  let eye = { L: 0, R: 0, bL: 0, bR: 0 };
+
+  function prep() {
+    const iw = img.naturalWidth, ih = img.naturalHeight, a = COLS / ROWS;
+    if (iw / ih > a) { crop.h = ih; crop.w = ih * a; crop.x = (iw - crop.w) / 2; crop.y = 0; }
+    else { crop.w = iw; crop.h = iw / a; crop.x = 0; crop.y = (ih - crop.h) * 0.25; }
+    lv.forEach(c => c.getContext('2d').drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, c.width, c.height));
+    const at = (fx, fy) => clamp(Math.floor((fy * ih - crop.y) / crop.h * ROWS), 0, ROWS - 1) * COLS + clamp(Math.floor((fx * iw - crop.x) / crop.w * COLS), 0, COLS - 1);
+    eye = { L: at(0.40, 0.30), R: at(0.595, 0.30), bL: at(0.40, 0.262), bR: at(0.595, 0.262) };
+  }
+  function size() {
+    const r = canvas.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width; H = r.height; canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
+  }
+  const ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(canvas); size();
+
+  const cell = i => ({ x: tok[i].c * W / COLS, y: tok[i].r * H / ROWS, w: W / COLS, h: H / ROWS });
+  function patch(i, x, y, w, h, a = 1) {
+    const t = tok[i]; ctx.globalAlpha = a;
+    ctx.drawImage(img, crop.x + t.c * crop.w / COLS, crop.y + t.r * crop.h / ROWS, crop.w / COLS, crop.h / ROWS, x, y, w, h);
+    ctx.globalAlpha = a * 0.3; ctx.strokeStyle = INK; ctx.lineWidth = 0.5; ctx.strokeRect(x, y, w, h); ctx.globalAlpha = 1;
+  }
+  // a token: plain grey at first, blending into its real patch as amt goes 0 → 1
+  function token(i, x, y, w, h, amt, a = 1) {
+    const v = tok[i].g - 216; ctx.globalAlpha = a; ctx.fillStyle = `rgb(${44 + v},${53 + v},${57 + v})`; ctx.fillRect(x, y, w, h);
+    if (amt > 0.01) patch(i, x, y, w, h, a * amt);
+    else { ctx.globalAlpha = a * 0.18; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.5; ctx.strokeRect(x, y, w, h); ctx.globalAlpha = 1; }
+  }
+  function photo(a) { ctx.globalAlpha = a; ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, W, H); ctx.globalAlpha = 1; }
+  function line(x1, y1, x2, y2, col, a, w = 1) { ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.globalAlpha = 1; }
+  function arc(a, b, lift, col, al, w) { ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo((a.x + b.x) / 2, Math.min(a.y, b.y) - lift, b.x, b.y); ctx.stroke(); ctx.globalAlpha = 1; }
+
+  // 3-D embedding cloud
+  function cloudPos(i, t) {
+    const [x, y, z] = tok[i].p, yaw = 0.3 + Math.max(0, t - T.toCloud) * 0.9, cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const X = x * cy - z * sy, Z = x * sy + z * cy, s = 2.6 / (2.6 + Z), k = Math.min(W, H) * 0.62;
+    return { x: W / 2 + X * k * s, y: H * 0.47 + y * k * s * 0.9, s, z: Z };
+  }
+  // 3 attention layers
+  const LAY = 3;
+  const layerY = l => H * (0.76 - l * 0.2);
+  function stackPos(i, t) {
+    const f = clamp((t - T.layers[0]) / (T.layers[1] - T.layers[0]) * (LAY + 0.35) - tok[i].lag, 0, LAY);
+    const l = Math.min(LAY, Math.floor(f)), fr = f - l;
+    const xAt = l2 => { const q = Math.min(l2, LAY) / LAY; return W * (0.12 + 0.76 * lerp((i / (N - 1)) + tok[i].jx * (1 - q), tok[i].cx, q)); };
+    let x = xAt(l), y = layerY(l) - H * 0.022;
+    if (l < LAY && fr > 0.72) { const e = eio((fr - 0.72) / 0.28); x = lerp(x, xAt(l + 1), e); y = lerp(y, layerY(l + 1) - H * 0.022, e); }
+    return { x, y, l, fr, f };
+  }
+  function slab(l, a, act) {
+    const y = layerY(l), x0 = W * 0.08, x1 = W * 0.92, dx = W * 0.05, dy = H * 0.045;
+    ctx.globalAlpha = a; ctx.fillStyle = act ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.4)';
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.lineTo(x1 + dx, y - dy); ctx.lineTo(x0 + dx, y - dy); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = a * (act ? 0.65 : 0.3); ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  function chip(label, a) {
+    if (a <= 0.01) return;
+    ctx.font = '500 9px "IBM Plex Mono", ui-monospace, monospace'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0.08em';
+    const w = ctx.measureText(label).width + 12;
+    ctx.globalAlpha = a * 0.92; ctx.fillStyle = '#FBF9F4'; ctx.fillRect(6, 6, w, 18);
+    ctx.globalAlpha = a; ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.strokeRect(6.5, 6.5, w - 1, 17);
+    ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(label, 12, 15.5); ctx.globalAlpha = 1;
+  }
+  const STAGE = t => t < T.lift[0] ? '01 INPUT' : t < T.toCloud + 0.6 ? '02 TOKENS' : t < T.toStack ? '03 EMBED' : t < T.decode ? '04 ATTEND' : '05 DECODE';
+
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.6; ctx.strokeStyle = '#E2DACA'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = 12; x < W; x += 12) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); }
+    for (let y = 12; y < H; y += 12) { ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    const cw = W / COLS, ch = H / ROWS;
+
+    // 01 · INPUT: photo, scan line, then the patch grid draws itself
+    if (t < T.lift[0] || t >= T.res[0]) {
+      if (t >= T.res[0]) {   // 05 · resolution steps: 8×10 → 16×20 → 32×40 → full
+        let idx = 0; T.res.forEach((r, n) => { if (t >= r) idx = n; });
+        // each step crossfades the current level into the next; null = the full photo
+        const levels = [lv[0], lv[1], lv[2], null], cross = eo(prog(t, T.res[idx], T.res[idx] + T.resFade));
+        const put = (c, a) => { ctx.globalAlpha = a; if (!c) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, W, H); } else { ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, W, H); } ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; };
+        put(levels[idx], 1);
+        put(levels[idx + 1], cross);
+        const amp = 0.14 * (1 - prog(t, T.res[0], T.res[2] + 0.4));
+        for (let n = 0; n < 50 && amp > 0.01; n++) { const g = (Math.random() * 255) | 0; ctx.globalAlpha = amp * Math.random(); ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(Math.random() * W, Math.random() * H, cw / 4, ch / 4); }
+        ctx.globalAlpha = 1;
+        if (t < T.scan2[1] + 0.15) { const y = H * eio(prog(t, ...T.scan2)), a = 1 - prog(t, T.scan2[1], T.scan2[1] + 0.15); ctx.shadowColor = CR; ctx.shadowBlur = 8; line(0, y, W, y, CR, a, 1.5); ctx.shadowBlur = 0; }
+      } else {
+        // 01 · INPUT is a blank gunmetal frame: nothing of the photo yet
+        ctx.globalAlpha = eo(prog(t, 0, 0.35)); ctx.fillStyle = GUN; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+        if (t > T.scan[0] && t < T.scan[1] + 0.15) { const y = H * eio(prog(t, ...T.scan)), a = 1 - prog(t, T.scan[1], T.scan[1] + 0.15); ctx.globalAlpha = 0.14 * a; ctx.fillStyle = '#9FB3C8'; ctx.fillRect(0, Math.max(0, y - 18), W, Math.min(18, y)); line(0, y, W, y, '#9FB3C8', 0.9 * a); }
+        const gp = prog(t, ...T.grid);
+        for (let j = 0; j < (ROWS - 1) + (COLS - 1); j++) { const lp = eo(clamp(gp * (ROWS + COLS - 2) - j)); if (lp <= 0) break; if (j < ROWS - 1) line(0, (j + 1) * ch, W * lp, (j + 1) * ch, '#FFFFFF', 0.3); else { const x = (j - ROWS + 2) * cw; line(x, 0, x, H * lp, '#FFFFFF', 0.3); } }
+      }
+      chip(t < T.lift[0] ? STAGE(t) : '05 DECODE', t < T.lift[0] ? eo(prog(t, 0.2, 0.5)) : 1 - prog(t, T.scan2[1], T.scan2[1] + 0.5));
+      return;
+    }
+
+    // stack (behind tokens)
+    const sa = eo(prog(t, T.toStack - 0.1, T.toStack + 0.4)) * (1 - prog(t, T.decode + 0.1, T.decode + 0.6));
+    const f = (t - T.layers[0]) / (T.layers[1] - T.layers[0]) * (LAY + 0.35), act = clamp(Math.floor(f), 0, LAY - 1), afr = f - Math.floor(f);
+    if (sa > 0.01) for (let l = 0; l < LAY; l++) slab(l, sa, t >= T.layers[0] && t < T.layers[1] && l === act);
+    // attention arcs in the active layer; the eye → eye / brows link in crimson
+    if (t >= T.layers[0] && t < T.layers[1] && afr > 0.05 && afr < 0.62) {
+      const env = Math.sin(Math.PI * clamp((afr - 0.05) / 0.57));
+      pairs.forEach(([a, b], n) => { const A = stackPos(a, t), B = stackPos(b, t); arc(A, B, 10 + (n % 5) * 6 + Math.abs(B.x - A.x) * 0.15, n % 3 ? SL : '#A9705A', env * 0.7, 1); });
+      if (act === 1) { const A = stackPos(eye.L, t); ctx.shadowColor = CR; ctx.shadowBlur = 8; [[eye.R, 2.2], [eye.bL, 1.5], [eye.bR, 1.5]].forEach(([j, w], n) => { const B = stackPos(j, t); arc(A, B, 22 + n * 10, B.x === A.x ? 0 : CR, env, w); }); ctx.shadowBlur = 0; }
+    }
+
+    const cloudList = [];
+    const ts = Math.max(5, Math.min(cw, ch) * 0.34);
+    for (let i = 0; i < N; i++) {
+      const o = tok[i], c = cell(i);
+      if (t < o.s1) {                         // 02 · cracked patch, lifting off the page
+        const lift = eo(prog(t, ...T.lift)), g = 1.2 * lift;
+        ctx.fillStyle = `rgba(30,36,51,${0.14 * lift})`; ctx.fillRect(c.x + g + 1, c.y + g + 2, c.w - 2 * g, c.h - 2 * g);
+        token(i, c.x + g, c.y + g - lift, c.w - 2 * g, c.h - 2 * g, 0); continue;
+      }
+      if (t < o.s1 + T.toCloudDur) {          // 02 → 03 · fly into the embedding cloud
+        const p = prog(t, o.s1, o.s1 + T.toCloudDur), e = eio(p), b = cloudPos(i, t), s = lerp(c.w, ts * b.s, e);
+        const x = lerp(c.x + c.w / 2, b.x, e), y = lerp(c.y + c.h / 2, b.y, e) - Math.sin(Math.PI * p) * H * 0.08;
+        token(i, x - s / 2, y - s / 2, s, s * (c.h / c.w) * (1 - e) + s * e, 0); continue;
+      }
+      if (t < o.s2) { const b = cloudPos(i, t); b.i = i; cloudList.push(b); continue; }
+      if (t < o.s2 + T.toStackDur) {           // 03 → 04 · into the first layer
+        const p = prog(t, o.s2, o.s2 + T.toStackDur), e = eio(p), a = cloudPos(i, t), b = stackPos(i, t), s = lerp(ts * a.s, ts * 0.55, e);
+        token(i, lerp(a.x, b.x, e) - s / 2, lerp(a.y, b.y, e) - s / 2 + Math.sin(Math.PI * p) * 10, s, s, 0); continue;
+      }
+      if (t < o.s3) { const b = stackPos(i, t), s = ts * 0.55; token(i, b.x - s / 2, b.y - s / 2, s, s, eo(clamp(b.f / LAY))); continue; }   // colour emerges layer by layer
+      if (t < o.s3 + T.decDur) {               // 05 · decode: back to its exact cell, mean colour first
+        const p = prog(t, o.s3, o.s3 + T.decDur), e = eio(p), a = stackPos(i, o.s3), s = back(p);
+        const x = lerp(a.x, c.x + c.w / 2, e), y = lerp(a.y, c.y + c.h / 2, e), w = lerp(ts * 0.55, c.w, s), h = lerp(ts * 0.55, c.h, s);
+        ctx.imageSmoothingEnabled = false; ctx.drawImage(lv[0], o.c, o.r, 1, 1, x - w / 2, y - h / 2, w, h); ctx.imageSmoothingEnabled = true; continue;
+      }
+      ctx.imageSmoothingEnabled = false; ctx.drawImage(lv[0], o.c, o.r, 1, 1, c.x, c.y, c.w + .5, c.h + .5); ctx.imageSmoothingEnabled = true;
+    }
+    if (cloudList.length) {
+      cloudList.sort((a, b) => b.z - a.z);
+      for (const b of cloudList) { const s = ts * b.s, blur = clamp(Math.abs(b.z) / 0.9); token(b.i, b.x - s / 2, b.y - s / 2, s, s, 0, 1 - blur * 0.45); }
+      const la = eo(prog(t, T.toCloud + 1.0, T.toCloud + 1.4)) * (1 - prog(t, T.toStack - 0.3, T.toStack));
+      if (la > 0.01) {
+        ctx.font = '9px "IBM Plex Mono", ui-monospace, monospace'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.globalAlpha = la; ctx.fillText('embedding space', W / 2, H * 0.9); ctx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
+      }
+    }
+    chip(STAGE(t), 1);
+  }
+
+  // 00 · IDLE: a blank gunmetal plate, waiting for "reveal me"
+  function drawIdle() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = GUN; ctx.fillRect(0, 0, W, H);
+    const cw = W / COLS, ch = H / ROWS;
+    ctx.globalAlpha = 0.1; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let c = 1; c < COLS; c++) { ctx.moveTo(c * cw, 0); ctx.lineTo(c * cw, H); }
+    for (let r = 1; r < ROWS; r++) { ctx.moveTo(0, r * ch); ctx.lineTo(W, r * ch); }
+    ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.font = '10px "IBM Plex Mono", ui-monospace, monospace'; if ('letterSpacing' in ctx) ctx.letterSpacing = '0.12em';
+    ctx.fillStyle = '#9FB3C8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('80 TOKENS · AWAITING INPUT', W / 2, H / 2);
+    chip('00 IDLE', 1);
+  }
+
+  // plays once, then holds on the photo; play() again replays
+  let mode = 'idle', frozen = null;
+  function frame(now) {
+    if (!alive) return;
+    raf = requestAnimationFrame(frame);
+    if (!ready || !W) return;
+    if (frozen !== null) return draw(frozen);
+    if (mode === 'idle') return drawIdle();
+    draw(reduce ? T.total - 0.5 : Math.min((now - start) / 1000, T.total - 0.5));
+  }
+  function play() { start = performance.now(); mode = 'play'; }
+  canvas.heroAt = s => { frozen = s === undefined ? null : s; };   // tuning: canvas.heroAt(5.2) freezes, heroAt() resumes
+  canvas.addEventListener('click', play);
+  img.onload = () => { prep(); ready = true; };
+  img.src = src;
+  raf = requestAnimationFrame(frame);
+  return { play, stop() { alive = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); } };
+}
+
+(function () {
+  var cv = document.getElementById('mini'), btn = document.getElementById('reveal');
+  if (!cv) return;
+  var run = heroMini(cv, '/profile.jpg');
+  if (btn) btn.addEventListener('click', function () { run.play(); btn.textContent = 'replay'; });
+})();
+</script>
+</body>
+</html>

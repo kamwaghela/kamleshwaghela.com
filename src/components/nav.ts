@@ -1,6 +1,6 @@
+// Used by the 404 page's masthead. The main pages come from src/designs.
 export const nav = [
-  { href: '/work/', label: 'Experience' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/about/', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#projects', label: 'Projects' },
   { href: '/now/', label: 'Now' },
 ];

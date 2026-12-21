@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcode Lookup · Kamlesh Waghela</title>
+<meta name="description" content="Case study: Postcode Lookup, a full-stack Python app with 384 tests gating every deploy.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+</head>
+<body>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<style>
+body{margin:0;background:#F6F2E9}
+*{box-sizing:border-box}
+p,h1,h2,h3,ul,ol,figure,dl,dd,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+.pg{--paper:#F6F2E9;--card:#FBF9F4;--line:#E9E3D6;--muted:#625A4E;--rose:#A3443C;
+  min-height:100vh;color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:20px;line-height:32px;font-optical-sizing:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:24px 24px;background-position:center top}
+.wrap{max-width:1200px;margin:0 auto;position:relative}
+.wrap::before{content:"";position:absolute;left:216px;top:0;bottom:0;width:1px;background:#C9BBA6}
+.row{display:grid;grid-template-columns:216px minmax(0,1fr)}
+.side{padding-right:24px}
+.main{padding-left:48px;min-width:0}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:24px;letter-spacing:.1em;text-transform:uppercase}
+.mu{color:var(--muted)}
+.rose{color:var(--rose)}
+.tick{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#C9BBA6;transition:color .15s,text-underline-offset .15s}
+a:hover{color:var(--rose);text-decoration-color:var(--rose);text-underline-offset:6px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);padding:0 .06em}
+
+/* running head: a slim catalogue strip with index tabs, as on the landing page */
+.strip{position:relative;background:var(--card);border:3px double var(--ink);padding:0 24px;
+  box-shadow:0 1px 0 rgba(30,36,51,.05),0 10px 18px -14px rgba(30,36,51,.35)}
+.strip-top{display:flex;justify-content:space-between;gap:12px;align-items:center;height:32px;border-bottom:1px solid var(--ink)}
+.tabs{display:flex;gap:6px;padding-left:24px}
+.tabs a{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:20px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:6px 16px 8px;background:var(--card);border:1px solid var(--ink);border-top:0;border-radius:0 0 6px 6px;position:relative;margin-top:-1px;color:var(--ink);transition:background .15s,padding .15s}
+.tabs a:hover{background:#F7E6E3;padding-bottom:12px;color:var(--ink)}
+.tabs a[aria-current]{padding-bottom:12px;box-shadow:inset 0 -4px 0 var(--accent)}
+.tabs a[aria-current]::before{content:"";position:absolute;left:0;right:0;top:-3px;height:4px;background:var(--card)}
+
+/* article */
+.sec{padding-top:56px}
+.h2{font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.012em}
+.body{max-width:62ch}
+.body p+p{margin-top:16px}
+.drop::first-letter{float:left;font-size:76px;line-height:.82;padding:8px 10px 0 0}
+.note{font-family:'IBM Plex Mono',monospace;font-size:11px;line-height:18px;letter-spacing:.02em;text-transform:none;color:var(--muted);border-top:1px solid #C9BBA6;padding-top:8px;margin-top:16px}
+.note b{font-weight:500;color:var(--rose)}
+.fig{background:var(--card);border:1px solid var(--ink);padding:24px 24px 16px;max-width:880px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:18px;color:var(--muted)}
+.cap b{font-weight:500;color:var(--ink)}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li:first-child{border-top:1px solid var(--ink)}
+.steps .k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--rose);padding-top:2px}
+.steps b{font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);max-width:880px}
+.stats > div{padding:18px 20px 6px 0}
+.stats > div + div{padding-left:20px;border-left:1px solid var(--line)}
+.stats .num{display:block;font-size:44px;line-height:48px;letter-spacing:-.02em;color:var(--rose)}
+.stats .lab{display:block;margin-top:6px;font-size:11px;line-height:18px}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em;padding:2px 10px;border:1px solid #C9BBA6;border-radius:999px;background:var(--card);white-space:nowrap}
+.ref{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:22px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 10px;border:1px solid var(--ink);background:var(--card);border-radius:3px}
+.ref:hover{background:#F7E6E3;color:var(--ink)}
+.phase{display:grid;grid-template-columns:96px minmax(0,1fr);padding:12px 0;border-bottom:1px dotted #C9BBA6}
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink);background:var(--card)}
+.tools > div{padding:10px 12px;border-left:1px solid var(--line)}
+.tools > div:first-child{border-left:0}
+.tools dt{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:18px;color:var(--ink)}
+.tools dd{font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:16px;color:var(--muted)}
+
+@media (max-width:760px){
+  .pg{font-size:18px;line-height:30px}
+  .wrap{padding:0 18px}
+  .wrap::before{display:none}
+  .row{display:block}
+  .side{padding:0 0 8px}
+  .main{padding-left:0}
+  .ruler,.hide-s{display:none !important}
+  .strip{padding:0 14px}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;padding-left:10px;scrollbar-width:none}
+  .tabs a{flex:none}
+  .h1{font-size:36px !important;line-height:44px !important}
+  .h2{font-size:26px;line-height:34px}
+  .fig{padding:16px 14px 12px;overflow-x:auto}
+  .fig svg{min-width:560px}
+  .stats > div{padding-right:10px}
+  .stats > div + div{padding-left:10px}
+  .stats .num{font-size:32px;line-height:38px}
+  .facts{grid-template-columns:1fr 1fr !important}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tools > div:nth-child(4){border-left:0}
+  .tools > div:nth-child(n+4){border-top:1px solid var(--line)}
+  .pager{flex-direction:column}
+  .pager > a{text-align:left !important}
+}
+</style>
+
+<div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
+
+<svg class="ruler" aria-hidden="true" width="100%" height="24" style="display: block">
+  <defs><pattern id="tk" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0.5 0V7" stroke="#B9AD99" stroke-width="1"/></pattern>
+  <pattern id="tk5" width="120" height="24" patternUnits="userSpaceOnUse"><path d="M0.5 0V13" stroke="#8E8473" stroke-width="1"/></pattern></defs>
+  <rect width="100%" height="24" fill="url(#tk)"/><rect width="100%" height="24" fill="url(#tk5)"/>
+</svg>
+
+<div class="wrap">
+
+<!-- Running head (matches the landing page) -->
+<header class="row" style="padding-top: 40px">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>Issue 01</p>
+    <p class="mono mu" style="padding-left: 20px">Winter 2026</p>
+  </div>
+  <div class="main">
+    <div class="strip">
+      <div class="strip-top">
+        <span class="mono mu" style="font-size: 11px">Catalogue card · Projects · No. 01</span>
+        <span class="mono hide-s" style="font-size: 11px">London, UK</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 12px 0 14px">
+        <a href="/" style="font-size: 32px; line-height: 40px; letter-spacing: -0.02em; text-decoration: none">Kamlesh Waghela</a>
+        <span style="font-size: 18px; font-style: italic; color: var(--muted)">From SDET to AI engineering, testing at the core</span>
+      </div>
+    </div>
+    <nav aria-label="Main" class="tabs">
+      <a href="/#work">Work</a><a href="/#projects" aria-current="page">Projects</a><a href="/">About</a><a href="/now/">Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Article head -->
+<section class="row" style="padding-top: 64px">
+  <div class="side">
+    <p><a href="/#projects" class="mono" style="text-decoration: none">← All projects</a></p>
+    <p class="mono" style="margin-top: 16px">No. 01</p>
+    <p class="mono rose">Live</p>
+    <p class="mono mu">Learner project</p>
+  </div>
+  <div class="main">
+    <p class="mono mu">Full-stack Python · Case study</p>
+    <h1 class="h1" style="margin-top: 16px; font-size: 52px; line-height: 60px; font-weight: 400; letter-spacing: -0.025em; max-width: 880px">Postcode Lookup: <em>a UK postcode in, its ward, district and constituency out</em></h1>
+    <p style="margin-top: 20px; font-size: 22px; line-height: 34px; max-width: 46ch">Built end to end to practise production habits, with a <mark>test suite that decides</mark> whether anything ships.</p>
+    <p class="mono mu" style="margin-top: 16px; text-transform: none; letter-spacing: .04em">2 min read · Live at <a href="https://postcode-ui.onrender.com/">postcode-ui.onrender.com</a></p>
+  </div>
+</section>
+
+<!-- At a glance -->
+<section class="row" style="padding-top: 36px">
+  <p class="side mono mu">At a glance</p>
+  <div class="main">
+    <dl class="facts" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; border-top: 1px solid var(--ink); padding-top: 14px; max-width: 880px">
+      <div><dt class="mono mu" style="font-size: 11px">Stack</dt><dd style="font-size: 18px; line-height: 26px">FastAPI, PostgreSQL, Streamlit</dd></div>
+      <div><dt class="mono mu" style="font-size: 11px">Data</dt><dd style="font-size: 18px; line-height: 26px">1.8M ONS postcodes</dd></div>
+      <div><dt class="mono mu" style="font-size: 11px">Tests</dt><dd style="font-size: 18px; line-height: 26px">384, on every push</dd></div>
+      <div><dt class="mono mu" style="font-size: 11px">Status</dt><dd style="font-size: 18px; line-height: 26px">Live, by invitation</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Fig. 1 -->
+<section class="row" style="padding-top: 36px">
+  <div class="side"></div>
+  <div class="main">
+    <figure class="fig">
+      <svg viewBox="0 0 820 230" role="img" aria-label="System diagram. You use the Streamlit web app, which calls the FastAPI REST API with a signed token; FastAPI checks every request and reads PostgreSQL. Underneath, GitLab CI runs Ruff and 384 tests, and only a green run deploys Docker images to Render; a pandas loader fills PostgreSQL from the ONS file." fill="none" stroke-width="1.25" font-family="IBM Plex Mono, monospace">
+        <defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#1E2433" stroke="none"/></marker></defs>
+        <g stroke="#1E2433">
+          <rect x="1" y="30" width="130" height="50"/><path d="M131 55H176" marker-end="url(#ca)"/>
+          <rect x="180" y="30" width="140" height="50"/><path d="M320 55H376" marker-end="url(#ca)"/>
+          <rect x="380" y="20" width="170" height="70" stroke="#A3443C" stroke-width="2"/><path d="M550 55H606" marker-end="url(#ca)"/>
+          <rect x="610" y="30" width="209" height="50"/>
+          <rect x="1" y="166" width="150" height="44" stroke-dasharray="4 3"/><path d="M151 188H186" stroke-dasharray="4 3" marker-end="url(#ca)"/>
+          <rect x="190" y="166" width="150" height="44" stroke-dasharray="4 3"/><path d="M340 188H376" stroke-dasharray="4 3" marker-end="url(#ca)"/>
+          <rect x="380" y="166" width="170" height="44" stroke-dasharray="4 3"/>
+          <rect x="610" y="166" width="209" height="44" stroke-dasharray="4 3"/><path d="M714 166V84" stroke-dasharray="4 3" marker-end="url(#ca)"/>
+        </g>
+        <g fill="#1E2433" stroke="none" text-anchor="middle" font-size="12.5">
+          <text x="66" y="52">You</text><text x="250" y="52">Streamlit</text><text x="465" y="48" fill="#A3443C">FastAPI</text><text x="714" y="52">PostgreSQL</text>
+          <text x="76" y="186">GitLab CI</text><text x="265" y="186">Docker</text><text x="465" y="186">Render</text><text x="714" y="186">ONSPD loader</text>
+        </g>
+        <g fill="#625A4E" stroke="none" text-anchor="middle" font-size="10.5">
+          <text x="66" y="68">browser or phone</text><text x="250" y="68">web app · map</text>
+          <text x="465" y="64">REST API</text><text x="465" y="79">JWT · rate limit · audit</text><text x="714" y="68">1.8M postcodes</text>
+          <text x="76" y="202">Ruff · 384 tests</text><text x="265" y="202">api + ui images</text><text x="465" y="202">deploy if green</text><text x="714" y="202">ONS file · pandas</text>
+        </g>
+        <g fill="#625A4E" stroke="none" font-size="10"><text x="1" y="12">REQUEST PATH</text><text x="1" y="156">BUILD, DEPLOY &amp; DATA LOAD</text></g>
+      </svg>
+      <figcaption class="cap"><b>Fig. 1:</b> The request path on top; build, deploy and data load underneath. FastAPI, in rose, checks every request.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- §1 What I built -->
+<section class="row sec">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>§ 1</p>
+  </div>
+  <div class="main">
+    <h2 class="h2">What I built</h2>
+    <ol class="steps" style="margin-top: 18px; max-width: 62ch">
+      <li><span class="k">a.</span><span><b>Data and API.</b> The ONS file loaded into PostgreSQL, served by a typed FastAPI service and a Streamlit app with a map.</span></li>
+      <li><span class="k">b.</span><span><b>Sign-in.</b> Argon2 passwords or Google, then 15-minute signed passes, rate limits and an audit log.</span></li>
+      <li><span class="k">c.</span><span><b>Delivery.</b> Docker images built in GitLab CI, deployed to Render only after every test passes.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- §2 Testing -->
+<section class="row sec">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>§ 2</p>
+    <p class="note"><b>Why it matters.</b> The habit I'll carry into AI work.</p>
+  </div>
+  <div class="main">
+    <h2 class="h2">Testing at the core</h2>
+    <div class="body" style="margin-top: 12px"><p>The suite runs on every push and gates every deploy. Each layer is tested on its own, so a failure points at the part that broke.</p></div>
+    <div class="stats" style="margin-top: 22px">
+      <div><span class="num">384</span><span class="mono mu lab">tests on every push</span></div>
+      <div><span class="num">6</span><span class="mono mu lab">testing tools</span></div>
+      <div><span class="num">0</span><span class="mono mu lab">deploys without a green run</span></div>
+    </div>
+    <dl class="tools" style="margin-top: 22px; max-width: 880px">
+      <div><dt>Ruff</dt><dd>lint</dd></div>
+      <div><dt>pytest</dt><dd>unit · API</dd></div>
+      <div><dt>pytest-bdd</dt><dd>Gherkin</dd></div>
+      <div><dt>Playwright</dt><dd>browser</dd></div>
+      <div><dt>Testcontainers</dt><dd>real Postgres</dd></div>
+      <div><dt>Allure</dt><dd>reports</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- §3 Next -->
+<section class="row sec">
+  <div class="side">
+    <p class="mono mu"><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6.5L4.5 9.5L10.5 2" fill="none" stroke="#8E8473" stroke-width="1.3" stroke-linecap="round"/></svg>§ 3</p>
+    <p class="mono rose" style="margin-top: 8px">Planned</p>
+  </div>
+  <div class="main">
+    <h2 class="h2">Next: bringing in AI</h2>
+    <div class="body" style="margin-top: 12px"><p>Claude will explain an area in plain English, answer questions through the app's own tested functions, and search place names with pgvector, with every call traced in Langfuse.</p></div>
+    <p style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px"><a class="ref" href="https://postcode-ui.onrender.com/">Open the app ↗</a></p>
+  </div>
+</section>
+
+<!-- Notes -->
+<section class="row" style="padding-top: 56px; padding-bottom: 40px">
+  <p class="side mono mu">Notes</p>
+  <p class="main mono mu" style="font-size: 11.5px; line-height: 20px; text-transform: none; letter-spacing: .02em; max-width: 880px; border-top: 1px solid #C9BBA6; padding-top: 10px">Postcode data: ONS Postcode Directory, Open Government Licence. Contains OS, Royal Mail and National Statistics data © Crown copyright and database right.</p>
+</section>
+
+<!-- Pager -->
+<nav aria-label="More projects" class="row" style="border-top: 1px solid var(--ink)">
+  <div class="side"></div>
+  <div class="main pager" style="display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; padding-bottom: 40px">
+    <a href="/#projects" style="text-decoration: none"><span class="mono mu" style="display: block">← All projects</span><span style="display: block; margin-top: 6px; font-size: 24px">Projects and research</span></a>
+    <a href="#" style="text-decoration: none; text-align: right"><span class="mono mu" style="display: block">Next · No. 02 →</span><span style="display: block; margin-top: 6px; font-size: 30px; letter-spacing: -0.015em">[Next project name]</span></a>
+  </div>
+</nav>
+
+<!-- Colophon + footer -->
+<footer class="row" style="border-top: 3px double var(--ink)">
+  <p class="side mono mu" style="padding-top: 14px; padding-bottom: 40px">Colophon</p>
+  <div class="main mono mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 40px; text-transform: none; letter-spacing: .04em">
+    <span>Set in Newsreader and IBM Plex Mono. Built with Astro.</span>
+    <span><a href="#">Email</a> · <a href="https://github.com/kamwaghela">GitHub</a> · <a href="https://www.linkedin.com/in/kamleshwaghela/">LinkedIn</a> · © 2026 Kamlesh Waghela</span>
+  </div>
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>
