@@ -13,7 +13,7 @@
 <body>
 
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
 <style>
 body{margin:0;background:#F6F2E9}
 *{box-sizing:border-box}
@@ -80,6 +80,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .op-stats > div + div{padding-left:16px;border-left:1px solid var(--line)}
 .op-stats dt{font-size:34px;line-height:38px;letter-spacing:-.02em}
 .op-stats dd{margin:2px 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:15px;color:var(--muted)}
+
+/* Objectory card: monochrome on gunmetal */
+.feat.ob{--g:#2C3539;--g2:#333E43;--g3:#3D494F;--hi:#ECE9E3;--lo:#A3ADB1;--ln:rgba(236,233,227,.16);background:var(--g);color:var(--hi);border:1px solid #1D2427;box-shadow:0 1px 0 rgba(0,0,0,.1),0 18px 30px -18px rgba(20,26,28,.65)}
+.ob .feat-top{border-bottom-color:var(--ln)}
+.ob .mu{color:var(--lo)}
+.ob .wip{color:var(--hi)}
+.ob .wip i{border-color:var(--hi)}
+.ob a{color:var(--hi);text-decoration-color:var(--lo)}
+.ob a:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}
+.ob-logo{display:flex;align-items:center;gap:16px;margin:0}
+.ob .ob-logo + p{margin-top:14px !important}
+.ob-logo svg{display:block;width:44px;height:44px;flex:none}
+.ob-word{display:block;font-family:'DM Sans',system-ui,sans-serif;font-weight:600;font-size:34px;line-height:38px;letter-spacing:.16em}
+.ob-sub{display:block;margin-top:4px;font-size:10px !important;line-height:14px !important;letter-spacing:.34em !important;color:var(--lo)}
+.ob .fd-stat{border-left-color:var(--ln)}
+.ob .fd-stat .num{color:var(--hi)}
+.ob .op{border-top-color:var(--ln)}
+.ob .op-bar i,.ob .op-key i{background:#66737A}
+.ob .op-bar i.agent,.ob .op-key i.agent{background:var(--hi)}
+.ob .op-bar i.you,.ob .op-key i.you{background:repeating-linear-gradient(135deg,var(--hi) 0 3px,transparent 3px 6px)}
+.ob .op-s{background:var(--g2);border:1px solid var(--ln)}
+.ob .op-s.agent{border-color:rgba(236,233,227,.5)}
+.ob .op-s.you{background:var(--hi);border:1px solid var(--hi);color:var(--g)}
+.ob .op-n,.ob .op-note{color:var(--lo)}
+.ob .op-s.you .op-n,.ob .op-s.you .op-note{color:#4E5A60}
+.ob .op-who{border-color:var(--ln);color:var(--lo)}
+.ob .op-s.agent .op-who{border-color:var(--hi);color:var(--hi)}
+.ob .op-s.you .op-who{background:var(--g);border-color:var(--g);color:var(--hi)}
+.ob .op-guard{border-color:rgba(236,233,227,.45)}
+.ob .op-gn{color:var(--hi)}
+.ob .op-stats{border-top-color:var(--ln)}
+.ob .op-stats > div + div{border-left-color:var(--ln)}
+.ob .op-stats dd{color:var(--lo)}
+.ob .fd-tools{border-top-color:var(--ln)}
+.ob .fd-tools > div{border-bottom-color:var(--ln)}
+.ob .fd-tools dt{color:var(--lo)}
+.ob .fd-tools .hot{background:var(--g3);border-bottom-color:var(--hi)}
+.ob .fd-tools .hot dt,.ob .fd-tools .hot dd b{color:var(--hi)}
 
 /* index tabs */
 .tabs{display:flex;gap:6px;padding-left:24px;max-width:768px}
@@ -201,6 +239,13 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em}
 
 @media (max-width:760px){
+  .ob-logo{gap:12px}
+  .ob-logo svg{width:34px;height:34px}
+  .ob-word{font-size:25px;line-height:30px;letter-spacing:.12em}
+  .ob-sub{letter-spacing:.2em !important}
+  .ob .fd-stat{border-top-color:var(--ln)}
+  .ob .fd-tools > div[style]{border-bottom-color:var(--ln) !important}
+  .ob .op-stats > div + div{border-top-color:var(--ln)}
   .op-bar{display:none}
   .op-steps{grid-template-columns:1fr;gap:4px}
   .op-s{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:baseline}
@@ -458,14 +503,14 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   </div>
   <div class="vr"></div>
   <div class="main">
-    <article class="feat" style="max-width: 936px">
+    <article class="feat ob" style="max-width: 936px">
   <div class="feat-top">
     <span class="mono mu" style="font-size: 11px">Featured project · No. 02</span>
     <span class="mono wip" style="font-size: 11px"><i aria-hidden="true"></i>In build</span>
   </div>
   <div class="fd-head">
     <div>
-      <h3 id="feat2-title">Objectory</h3>
+      <h3 id="feat2-title" class="ob-logo" aria-label="Objectory"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8.2" stroke-linecap="round"><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(0 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(30 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(60 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(90 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(120 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(150 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(180 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(210 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(240 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(270 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(300 50 50)"/><path d="M50 50A34 34 0 0 1 78.283 16.294" transform="rotate(330 50 50)"/></g></svg><span aria-hidden="true"><span class="ob-word">OBJECTORY</span><span class="ob-sub mono">Page Object Model studio</span></span></h3>
       <p style="margin-top: 2px; font-size: 19px; line-height: 28px">Point it at a web page. Seven steps later you hold a Playwright or Selenium framework that has already been run in a sandbox.</p>
       <p class="fd-links"><a class="mono" href="/projects/">See it on Projects →</a></p>
     </div>
