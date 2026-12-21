@@ -41,6 +41,7 @@ def convert(name, title, desc, extra_script=""):
     # resolve the design's tweakable values to their defaults
     t = t.replace("{{ink}}", "#1E2433").replace("{{accent}}", "#E8B4B0")
     t = t.replace('ref="{{ setCanvas }}"', 'id="mini"')
+    t = t.replace('src="profile.jpg"', 'src="/profile.jpg"')
     t = t.replace('onClick="{{ reveal }}"', 'id="reveal"').replace("{{ tapeLabel }}", "reveal me")
     for a, b in LINKS:
         t = t.replace(a, b)
