@@ -41,7 +41,6 @@ def convert(name, title, desc, extra_script=""):
     # resolve the design's tweakable values to their defaults
     t = t.replace("{{ink}}", "#1E2433").replace("{{accent}}", "#E8B4B0")
     t = t.replace('ref="{{ setCanvas }}"', 'id="mini"')
-    t = t.replace('ref="{{ setPath }}"', 'id="lp"')
     t = t.replace('onClick="{{ reveal }}"', 'id="reveal"').replace("{{ tapeLabel }}", "reveal me")
     for a, b in LINKS:
         t = t.replace(a, b)
@@ -56,10 +55,8 @@ def convert(name, title, desc, extra_script=""):
 
 
 mini = (repo / "hero-animation" / "mini.js").read_text(encoding="utf-8")
-path_js = (repo / "scripts" / "learning-path.js").read_text(encoding="utf-8")
 home_script = (
-    "<script>\n" + mini + "\n" + path_js + "\n"
-    "learningPath(document.getElementById('lp'));\n"
+    "<script>\n" + mini + "\n"
     "(function () {\n"
     "  var cv = document.getElementById('mini'), btn = document.getElementById('reveal');\n"
     "  if (!cv) return;\n"
