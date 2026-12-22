@@ -157,7 +157,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .lph{display:grid;grid-template-columns:15fr 18.5fr 17fr 25fr 14.5fr;margin:0;padding:0;list-style:none}
 .lph svg{display:block;width:100%;height:auto;margin:6px 0 14px;overflow:visible}
 .lph-y{margin:0;font-size:11px;letter-spacing:.08em;color:var(--muted)}
-.lph .now .lph-y{color:var(--ink);font-weight:500}
+.lph .now .lph-y{color:var(--rose);font-weight:500}
 .lph h3{margin:0;padding-right:8px;white-space:nowrap;font-size:22px;line-height:27px;font-weight:400;letter-spacing:-.02em}
 .lph-d{margin:6px 0 0;padding-right:20px;font-size:16px;line-height:23px;color:var(--muted)}
 .lph li:last-child .lph-d{padding-right:0}
@@ -169,8 +169,8 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .lph .now::before,.lph .later::before{background:repeating-linear-gradient(var(--ink) 0 2px,transparent 2px 7px)}
   .lph li:last-child::before{display:none}
   .lph li::after{content:"";position:absolute;left:0;top:5px;width:13px;height:13px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
-  .lph .done::after{background:var(--ink)}
-  .lph .now::after{background:var(--ink);box-shadow:inset 0 0 0 2.5px var(--paper)}
+  .lph .done::after{background:var(--rose);border-color:var(--rose)}
+  .lph .now::after{background:var(--rose);box-shadow:inset 0 0 0 2.5px var(--paper)}
   .lph h3{font-size:24px;line-height:29px}
 }
 
@@ -306,10 +306,10 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   <div class="vr"></div>
   <div class="main">
     <div class="lpw"><ol class="lph" aria-label="Learning path, step 3 of 5">
-<li class="done"><p class="mono lph-y">2012 · Passed</p><svg viewBox="0 0 150 40" aria-hidden="true"><circle cx="6" cy="20" r="6" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><path d="M12 20H150" stroke="var(--ink)" stroke-width="1.5"/></svg><h3>ISTQB CTFL</h3><p class="lph-d">Foundation in test design, techniques and process.</p></li>
-<li class="done"><p class="mono lph-y">2026 · Passed</p><svg viewBox="0 0 185 40" aria-hidden="true"><path d="M0 20H6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="6" cy="20" r="6" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><path d="M12 20H185" stroke="var(--ink)" stroke-width="1.5"/></svg><h3>ISTQB CT-GenAI</h3><p class="lph-d">Using generative AI in testing, and its risks.</p></li>
-<li class="now" aria-current="step"><p class="mono lph-y">Now · Studying</p><svg viewBox="0 0 170 40" aria-hidden="true"><path d="M0 20H2" stroke="var(--ink)" stroke-width="1.5"/><circle cx="8" cy="20" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="8" cy="20" r="3.5" fill="var(--ink)"/><path d="M20 20H170" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/></svg><h3>ISTQB CT-AI</h3><p class="lph-d">Testing AI systems: data, models and quality.</p></li>
-<li class="later"><p class="mono lph-y">Feb 2027</p><svg viewBox="0 0 250 40" aria-hidden="true"><path d="M6 20H186" stroke="var(--ink)" stroke-width="1.5"/><circle cx="6" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="36" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="66" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="96" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="126" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="156" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="186" cy="20" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><path d="M198 20H250" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/></svg><h3>Cambridge PACE</h3><p class="lph-d">RAG, multi-agent systems, AI security and evaluation, then an employer capstone.</p></li>
+<li class="done"><p class="mono lph-y">2012 · Passed</p><svg viewBox="0 0 150 40" aria-hidden="true"><circle cx="6" cy="20" r="6" fill="var(--rose)" stroke="var(--rose)" stroke-width="1.5"/><path d="M12 20H150" stroke="var(--ink)" stroke-width="1.5"/></svg><h3>ISTQB CTFL</h3><p class="lph-d">Foundation in test design, techniques and process.</p></li>
+<li class="done"><p class="mono lph-y">2026 · Passed</p><svg viewBox="0 0 185 40" aria-hidden="true"><path d="M0 20H6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="6" cy="20" r="6" fill="var(--rose)" stroke="var(--rose)" stroke-width="1.5"/><path d="M12 20H185" stroke="var(--ink)" stroke-width="1.5"/></svg><h3>ISTQB CT-GenAI</h3><p class="lph-d">Using generative AI in testing, and its risks.</p></li>
+<li class="now" aria-current="step"><p class="mono lph-y">Now · Studying</p><svg viewBox="0 0 170 40" aria-hidden="true"><path d="M0 20H2" stroke="var(--ink)" stroke-width="1.5"/><circle cx="8" cy="20" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="8" cy="20" r="3.5" fill="var(--rose)"/><path d="M20 20H170" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/></svg><h3>ISTQB CT-AI</h3><p class="lph-d">Testing AI systems: data, models and quality.</p></li>
+<li class="later"><p class="mono lph-y">Feb 2027</p><svg viewBox="0 0 250 40" aria-hidden="true"><path d="M6 20H186" stroke="var(--ink)" stroke-width="1.5"/><circle cx="6" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="36" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="66" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="96" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="126" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="156" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="186" cy="20" r="5" fill="var(--rose)" stroke="var(--rose)" stroke-width="1.5"/><path d="M198 20H250" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/></svg><h3>Cambridge PACE</h3><p class="lph-d">RAG, multi-agent systems, AI security and evaluation, then an employer capstone.</p></li>
 <li class="later"><p class="mono lph-y">Goal</p><svg viewBox="0 0 145 40" aria-hidden="true"><path d="M0 20H2" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/><circle cx="8" cy="20" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/></svg><h3>AI engineer</h3><p class="lph-d">Build AI systems, and the evaluations that prove them.</p></li>
 </ol></div>
   </div>
