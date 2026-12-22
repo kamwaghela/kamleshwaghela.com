@@ -85,10 +85,11 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .tools dt{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:18px;color:var(--ink)}
 .tools dd{font-family:'IBM Plex Mono',monospace;font-size:10.5px;line-height:16px;color:var(--muted)}
 
-.now-list li{display:grid;grid-template-columns:40px minmax(0,1fr) 110px;column-gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.now-list li > .mono:first-child{line-height:32px}
-.now-list b{font-weight:500}
-.now-list .tag-now{font-size:10.5px;line-height:32px;text-align:right}
+.now-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px}
+.now-cols svg{display:block;width:100%;max-width:300px;height:auto;margin-top:20px;overflow:visible}
+.now-cols svg text{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.03em}
+.now-cols h2{margin-top:24px;font-size:30px;line-height:35px;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+.now-cols .d{margin-top:12px;font-size:19px;line-height:29px;color:var(--muted)}
 
 @media (max-width:760px){
   .pg{--grid-solid:330px}
@@ -114,8 +115,9 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .tools > div:nth-child(4){border-left:0}
   .tools > div:nth-child(n+4){border-top:1px solid var(--line)}
   .pager{flex-direction:column}
-  .now-list li{grid-template-columns:32px minmax(0,1fr)}
-  .now-list .tag-now{grid-column:2;text-align:left;line-height:20px}
+  .now-cols{grid-template-columns:1fr;gap:48px;margin-top:36px}
+  .now-cols h2{margin-top:14px;font-size:27px;line-height:33px}
+  .now-cols .d{margin-top:8px;font-size:18px;line-height:28px}
   .pager > a{text-align:left !important}
 }
 </style>
@@ -160,14 +162,12 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
     <p class="rose" style="padding-left: 20px; font-size: 17px; line-height: 24px; font-style: italic">updated Dec 2026</p>
   </div>
   <div class="main">
-    <h1 class="h1" style="font-size: 56px; line-height: 64px; font-weight: 400; letter-spacing: -0.025em">What I'm doing now</h1>
-    <p style="margin-top: 16px; font-size: 21px; line-height: 32px; max-width: 52ch; color: var(--muted)">What has my attention this month, at work and outside it.</p>
-    <ol class="now-list" style="margin-top: 32px; max-width: 880px; border-top: 1px solid var(--ink)">
-      <li><span class="mono mu">01</span><span><b>Building Objectory.</b> A Page Object Model tool with five agents, working in seven stages from page analysis to a validated framework.</span><span class="mono rose tag-now">Side project</span></li>
-      <li><span class="mono mu">02</span><span><b>Preparing for the Cambridge PACE AI Engineering Career Accelerator</b>, which starts in February 2027.</span><span class="mono rose tag-now">Learning</span></li>
-      <li><span class="mono mu">03</span><span><b>Moving from Oracle SOA to AWS serverless.</b> In my current role, I'm working on the technical transition from the Oracle SOA family to an AWS serverless stack.</span><span class="mono rose tag-now">Day job</span></li>
+    <h1 class="h1" style="font-size: 56px; line-height: 64px; font-weight: 300; letter-spacing: -0.035em">What I'm doing now</h1>
+    <ol class="now-cols">
+      <li><p class="mono mu">Side project</p><svg viewBox="0 0 280 96" role="img" aria-label="Seven stages, from page analysis to a validated framework"><path d="M6 40H274" stroke="var(--ink)" stroke-width="1.5"/><circle cx="6.0" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="50.7" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="95.3" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="140.0" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="184.7" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="229.4" cy="40" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="274.0" cy="40" r="5" fill="var(--rose)" stroke="var(--rose)" stroke-width="1.5"/><text x="0" y="82" fill="var(--muted)">page analysis</text><text x="280" y="82" text-anchor="end" fill="var(--muted)">framework</text></svg><h2>Building Objectory</h2><p class="d">A Page Object Model tool with five agents, working in seven stages from page analysis to a validated framework.</p></li>
+      <li><p class="mono mu">Learning</p><svg viewBox="0 0 280 96" role="img" aria-label="Today is December 2026. The programme starts in February 2027"><path d="M6 40H268" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 6"/><path d="M6 30V50" stroke="var(--ink)" stroke-width="1.5"/><circle cx="273" cy="40" r="6" fill="var(--rose)"/><text x="0" y="82" fill="var(--muted)">Dec 2026</text><text x="280" y="82" text-anchor="end" fill="var(--muted)">Feb 2027</text></svg><h2>Preparing for Cambridge PACE</h2><p class="d">The AI Engineering Career Accelerator, which starts in February 2027.</p></li>
+      <li><p class="mono mu">Day job</p><svg viewBox="0 0 280 96" role="img" aria-label="From Oracle SOA to AWS serverless"><rect x="1" y="21" width="78" height="38" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M90 40H206M198 33L206 40L198 47" fill="none" stroke="var(--ink)" stroke-width="1.5"/><rect x="219" y="21" width="15" height="15" fill="var(--rose)"/><rect x="242" y="21" width="15" height="15" fill="var(--rose)"/><rect x="265" y="21" width="15" height="15" fill="var(--rose)"/><rect x="219" y="44" width="15" height="15" fill="var(--rose)"/><rect x="242" y="44" width="15" height="15" fill="var(--rose)"/><rect x="265" y="44" width="15" height="15" fill="var(--rose)"/><text x="0" y="82" fill="var(--muted)">Oracle SOA</text><text x="280" y="82" text-anchor="end" fill="var(--muted)">AWS serverless</text></svg><h2>Moving to AWS serverless</h2><p class="d">In my current role, I'm working on the technical transition from the Oracle SOA family to an AWS serverless stack.</p></li>
     </ol>
-    <p style="margin-top: 24px"><a class="ref" href="/">← Back to home</a></p>
   </div>
 </section>
 <!-- Footer -->
