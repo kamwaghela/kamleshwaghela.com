@@ -134,6 +134,11 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .ends li:last-child{grid-column:1/-1;text-align:left;padding-top:4px}
   .ends li:last-child::before{top:-64px}
 }
+/* short page: fill the screen and hold the footer at the bottom */
+.pg{display:flex;flex-direction:column}
+.pg > .ruler{flex:none}
+.wrap{flex:1 0 auto;width:100%;display:flex;flex-direction:column}
+.wrap > footer{margin-top:auto}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
