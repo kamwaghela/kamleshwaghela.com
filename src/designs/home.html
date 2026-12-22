@@ -272,6 +272,48 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .ends li:last-child{grid-column:1/-1;text-align:left;padding-top:4px}
   .ends li:last-child::before{top:-64px}
 }
+/* featured card: Postcode Lookup in miniature */
+.pl .s{margin-top:2px;font-size:18px;line-height:26px;color:var(--muted)}
+.pl .k{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.pl .k a{display:inline-flex;align-items:center;min-height:44px;font-size:11.5px;text-decoration:none}
+.pl .k a:hover{box-shadow:inset 0 -2px 0 var(--rose)}
+.pl .k a:first-child{font-weight:500}
+.pl h3{margin:0;font-size:34px;line-height:40px;font-weight:400;letter-spacing:-.025em}
+.pl .w{padding:16px 0 0}
+.pl .lab{margin:22px 0 12px;font-size:11px}
+.pl .l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.pl .l li{position:relative;padding:0 10px 0 0}
+.pl .l svg{display:block;width:44px;height:44px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.pl .l .hot svg{stroke:var(--rose)}
+/* connector: a line from this icon to the next, with a small arrowhead */
+.pl .l li:not(:last-child)::before{content:"";position:absolute;left:54px;right:12px;top:21px;border-top:1.5px solid var(--ink)}
+.pl .l li:not(:last-child)::after{content:"";position:absolute;right:12px;top:18px;width:6px;height:6px;border:solid var(--ink);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.pl .ship li:not(:last-child)::before{border-top-style:dashed}
+.pl .l b{display:block;margin-top:10px;font-size:19px;line-height:24px;font-weight:400}
+.pl .l span{display:block;margin-top:2px;font-size:11px;line-height:16px;text-transform:none;letter-spacing:0}
+.pl .l .hot b,.pl .l .hot span{color:var(--rose)}
+/* bracket: the release becomes the running app */
+.pl .up{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px;height:46px}
+.pl .up div{grid-column:2/6;position:relative;border:solid var(--ink);border-width:0 1.5px 1.5px;height:12px;margin-right:14px}
+.pl .up span{position:absolute;left:50%;top:1px;transform:translateX(-50%);background:var(--card);padding:0 10px;white-space:nowrap;font-size:11px;line-height:20px;text-transform:none;letter-spacing:.02em}
+.pl .up i{position:absolute;left:calc((100% + 14px)*.75 + 20px);top:12px;height:56px;border-left:1.5px dashed var(--ink)}
+.pl .up i::before{content:"";position:absolute;left:-4.5px;top:1px;width:6px;height:6px;border:solid var(--ink);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+.pl .up + .lab{margin-top:-22px}
+.pl .b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;margin-top:20px;border-top:1px solid var(--line)}
+.pl .b > .mono{font-size:11px;text-transform:none;letter-spacing:.02em}
+@media (max-width:980px){
+  .pl .l{display:block}
+  .pl .l li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding:0 0 22px}
+  .pl .l li:last-child{padding-bottom:0}
+  .pl .l svg{width:36px;height:36px;grid-row:1/3}
+  .pl .l b{margin:0;line-height:22px}
+  .pl .l span{margin:0}
+  .pl .l li:not(:last-child)::before,.pl .ship li:not(:last-child)::before{left:17px;right:auto;top:40px;bottom:4px;border-top:0;border-left:1.5px solid var(--ink)}
+  .pl .ship li:not(:last-child)::before{border-left-style:dashed}
+  .pl .l li:not(:last-child)::after{left:14.5px;right:auto;top:auto;bottom:4px;transform:rotate(135deg)}
+  .pl .up{display:none}.pl .up + .lab{margin-top:26px}
+  .pl .b{padding-top:10px}
+}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
@@ -373,77 +415,12 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   </div>
   <div class="vr"></div>
   <div class="main">
-    <article class="feat" style="max-width: 936px">
+    <article class="feat pl" style="max-width: 936px; padding-bottom: 6px">
   <div class="feat-top">
     <span class="mono mu" style="font-size: 11px">Featured project · No. 01</span>
     <span class="mono live" style="font-size: 11px"><i aria-hidden="true"></i>Live</span>
   </div>
-  <div class="fd-head">
-    <div>
-      <h3 id="feat-title">Postcode Lookup</h3>
-      <p style="margin-top: 2px; font-size: 19px; line-height: 28px">Any UK postcode → its ward, district, constituency and a map.</p>
-      <p class="fd-links"><a class="ref" href="https://postcode-ui.onrender.com/">Open the app ↗</a><a class="mono" href="/projects/postcode-lookup/">Read the write-up →</a></p>
-    </div>
-    <p class="fd-stat"><span class="num">384</span><span class="mono mu">tests gate<br>every deploy</span></p>
-  </div>
-
-  <figure class="fd-arch">
-    <svg viewBox="0 0 900 252" role="img" aria-label="Architecture. You reach the Streamlit web app over HTTPS; Streamlit calls FastAPI with REST and a JWT; FastAPI reads PostgreSQL and verifies Google sign-in tokens; Streamlit signs in with Google. Streamlit, FastAPI and PostgreSQL run on Render. In GitLab, CI lints and runs 384 tests, builds Docker images, and deploy hooks ship them to Render. On your PC, the ONSPD loader reads the ONS file and loads PostgreSQL." font-family="IBM Plex Mono, monospace" fill="none">
-      <defs>
-        <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#1E2433"/></marker>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#A3443C"/></marker>
-        <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#9A9184"/></marker>
-      </defs>
-      <g stroke="#B9AD99" stroke-dasharray="5 4" stroke-width="1">
-        <rect x="146" y="2" width="310" height="72" rx="8"/>
-        <rect x="146" y="92" width="494" height="96" rx="8" fill="#F4EFE5"/>
-        <rect x="664" y="2" width="234" height="186" rx="8"/>
-      </g>
-      <g fill="#625A4E" font-size="9.5" letter-spacing="1.1"><text x="154" y="14">GITLAB</text><text x="154" y="104">RENDER</text><text x="672" y="14">YOUR PC</text></g>
-      <g stroke-width="1.3">
-        <path d="M98 140H156" stroke="#1E2433" marker-end="url(#ai)"/>
-        <path d="M270 140H326" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
-        <path d="M440 140H502" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
-        <path d="M270 44H326" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
-        <path d="M385 64V110" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
-        <path d="M780 64V116" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
-        <path d="M710 140H630" stroke="#9A9184" stroke-dasharray="5 4" marker-end="url(#ag)"/>
-        <path d="M215 160V202" stroke="#9A9184" marker-end="url(#ag)"/>
-        <path d="M385 166V226H274" stroke="#A3443C" stroke-dasharray="6 4" stroke-width="1.8" marker-end="url(#ar)"/>
-      </g>
-      <g fill="#625A4E" font-size="9.5" text-anchor="middle">
-        <text x="127" y="133">HTTPS</text><text x="298" y="132" fill="#A3443C">REST+JWT</text><text x="471" y="132" fill="#A3443C">SQL</text>
-        <text x="298" y="37">build</text><text x="392" y="91" text-anchor="start">deploy hooks</text><text x="788" y="94" text-anchor="start">read</text><text x="650" y="132">load</text>
-        <text x="208" y="187" text-anchor="end">sign in</text><text x="330" y="219" fill="#A3443C">verify token</text>
-      </g>
-      <g stroke="#1E2433" stroke-width="1.2" fill="#FFFFFF">
-        <rect x="2" y="120" width="96" height="40" rx="5"/>
-        <rect x="160" y="120" width="110" height="40" rx="5"/>
-        <rect x="330" y="114" width="110" height="52" rx="5" stroke="#A3443C" stroke-width="2.2"/>
-        <rect x="506" y="120" width="120" height="40" rx="5"/>
-        <rect x="160" y="24" width="110" height="40" rx="5"/>
-        <rect x="330" y="24" width="110" height="40" rx="5"/>
-        <rect x="710" y="24" width="140" height="40" rx="5"/>
-        <rect x="710" y="120" width="140" height="40" rx="5"/>
-        <rect x="160" y="206" width="110" height="40" rx="5"/>
-      </g>
-      <g fill="#EFEAE0"><rect x="8" y="131" width="18" height="18" rx="3"/><rect x="166" y="131" width="18" height="18" rx="3"/><rect x="512" y="131" width="18" height="18" rx="3"/><rect x="166" y="35" width="18" height="18" rx="3"/><rect x="336" y="35" width="18" height="18" rx="3"/><rect x="716" y="35" width="18" height="18" rx="3"/><rect x="716" y="131" width="18" height="18" rx="3"/><rect x="166" y="217" width="18" height="18" rx="3"/></g>
-      <rect x="336" y="122" width="18" height="18" rx="3" fill="#A3443C"/>
-      <g font-size="8.5" font-weight="500" text-anchor="middle" fill="#1E2433"><text x="17" y="143">YO</text><text x="175" y="143">ST</text><text x="521" y="143">PG</text><text x="175" y="47">CI</text><text x="345" y="47">DK</text><text x="725" y="47">ON</text><text x="725" y="143">PD</text><text x="175" y="229">G</text><text x="345" y="134" fill="#FFFFFF">FA</text></g>
-      <g font-size="11" fill="#1E2433"><text x="32" y="137">You</text><text x="190" y="137">Streamlit</text><text x="360" y="134" fill="#A3443C" font-weight="500">FastAPI</text><text x="536" y="137">PostgreSQL</text><text x="190" y="41">GitLab CI</text><text x="360" y="41">Docker</text><text x="740" y="41">ONSPD</text><text x="740" y="137">ONSPD loader</text><text x="190" y="223">Google</text></g>
-      <g font-size="8.5" fill="#625A4E"><text x="32" y="151">browser</text><text x="190" y="151">web app</text><text x="337" y="152">REST API</text><text x="337" y="162">checks every call</text><text x="512" y="155">postcodes · users</text><text x="166" y="59">lint · 384 tests</text><text x="360" y="55">api + ui images</text><text x="740" y="55">ons postcode file</text><text x="740" y="151">pandas script</text><text x="190" y="237">openid connect</text></g>
-    </svg>
-  </figure>
-
-  <dl class="fd-tools" aria-label="Toolbox: 22 technologies">
-    <div class="hot"><dt>Testing</dt><dd><b>pytest · pytest-bdd · Playwright · Allure Report · Testcontainers · Ruff</b></dd></div>
-    <div><dt>Frontend</dt><dd>Streamlit · pydeck maps</dd></div>
-    <div><dt>Backend</dt><dd>Python 3.13 · FastAPI · Pydantic · Swagger UI</dd></div>
-    <div><dt>Data</dt><dd>PostgreSQL · pandas</dd></div>
-    <div><dt>Security</dt><dd>Google sign-in · Argon2 · PyJWT</dd></div>
-    <div style="border-bottom: 0"><dt>Delivery</dt><dd>Docker · GitLab · Render</dd></div>
-    <div style="border-bottom: 0"><dt>Tools</dt><dd>VS Code · Claude Code</dd></div>
-  </dl>
+  <div class="w"><h3 id="feat-title">Postcode Lookup</h3><p class="s">Any UK postcode → its ward, district, constituency and a map.</p><p class="mono mu lab">One lookup</p><ol class="l"><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="11" width="42" height="22" rx="3"/><text x="6" y="25.5" font-size="8.2" font-family="IBM Plex Mono,monospace" fill="currentColor" stroke="none">SW1A</text><path d="M29 16.5V27.5"/></svg><b>You</b><span class="mono mu">type a postcode</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="5" width="42" height="34" rx="3"/><path d="M1 14H43M6 9.5H6.1M11 9.5H11.1M16 9.5H16.1M7 21H19M7 27H16M7 33H19"/><rect x="25" y="20" width="12" height="13"/></svg><b>Streamlit</b><span class="mono mu">web app and map</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="13" cy="22" r="9"/><circle cx="13" cy="22" r="2.5"/><path d="M22 22H42M42 22V29M35 22V27"/></svg><b>Sign-in</b><span class="mono mu">Google or password</span></li><li class="hot"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2L39 8V21C39 31 32 38 22 42C12 38 5 31 5 21V8Z" fill="#A3443C"/><path d="M14 21.5L20 27.5L31 16" stroke="#FBF9F4" stroke-width="2.2"/></svg><b>FastAPI</b><span class="mono">checks each request</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="8.5" rx="16" ry="5.5"/><path d="M6 8.5V35.5C6 38.5 13 41 22 41S38 38.5 38 35.5V8.5M6 17.5C6 20.5 13 23 22 23S38 20.5 38 17.5M6 26.5C6 29.5 13 32 22 32S38 29.5 38 26.5"/></svg><b>PostgreSQL</b><span class="mono mu">1.8M postcodes</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 16L13 12L15 13M29 13L31 12L42 16V40L31 36L13 40L2 36Z" /><path d="M22 31C16 24 13.500 19 13.500 14A8.500 8.500 0 0 1 30.500 14C30.500 19 28 24 22 31Z" fill="#FBF9F4"/><circle cx="22" cy="14" r="3"/></svg><b>Answer</b><span class="mono mu">ward, district, constituency</span></li></ol><div class="up" aria-hidden="true"><div><span class="mono mu">the running app</span><i></i></div></div><p class="mono mu lab">One release</p><ol class="l ship"><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="10" cy="9" r="4.500"/><circle cx="10" cy="35" r="4.500"/><circle cx="33" cy="15" r="4.500"/><path d="M10 13.500V30.500M33 19.500C33 27 10 22 10 30.500"/></svg><b>Git push</b><span class="mono mu">every change</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="3" width="36" height="38" rx="3"/><path d="M10 13L13 16L18 10M24 13H34M10 23L13 26L18 20M24 23H34M10 33L13 36L18 30M24 33H34"/></svg><b>GitLab CI</b><span class="mono mu">lint with Ruff</span></li><li class="hot"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#A3443C"/><path d="M13 22.500L19.500 29L32 15.500" stroke="#FBF9F4" stroke-width="2.200"/></svg><b>384 tests</b><span class="mono">all must pass</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="24" width="18" height="16"/><rect x="23" y="24" width="18" height="16"/><rect x="13" y="6" width="18" height="16"/><path d="M9 28V36M15 28V36M29 28V36M35 28V36M19 10V18M25 10V18"/></svg><b>Docker</b><span class="mono mu">API and web images</span></li><li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 36C6 36 2 32 2 27C2 22 6 18.500 10.500 18.500C11.500 12 16.500 8 23 8C30 8 35 13 35.500 19C39.500 19.500 42 23 42 27C42 32 38.500 36 33.500 36Z"/><path d="M22 30V18M17 22.500L22 17.500L27 22.500"/></svg><b>Render</b><span class="mono mu">puts it live</span></li></ol><div class="b"><span class="mono mu">Tested with pytest · Playwright · Testcontainers</span><p class="k"><a class="mono" href="/projects/postcode-lookup/">Read the case study →</a><a class="mono" href="https://postcode-ui.onrender.com/">Open the app ↗</a></p></div></div>
 </article>
   </div>
 </section>
