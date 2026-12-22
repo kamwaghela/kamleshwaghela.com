@@ -111,6 +111,20 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .pager{flex-direction:column}
   .pager > a{text-align:left !important}
 }
+.ends{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr) auto;position:relative}
+.ends::before{content:"";position:absolute;left:6px;right:6px;top:6px;border-top:1.5px solid var(--ink)}
+.ends li{position:relative;margin:0;padding:20px 0 0}
+.ends li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper)}
+.ends li:last-child{text-align:right}
+.ends li:last-child::before{left:auto;right:0;background:var(--rose);border-color:var(--rose)}
+.ends a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.ends a:hover{color:var(--rose);box-shadow:inset 0 -2px 0 var(--rose)}
+.ends p{margin:0;line-height:44px;text-transform:none;letter-spacing:.04em}
+@media (max-width:760px){
+  .ends{grid-template-columns:repeat(3,1fr)}
+  .ends li:last-child{grid-column:1/-1;text-align:left;padding-top:4px}
+  .ends li:last-child::before{top:-64px}
+}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
@@ -276,11 +290,15 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   </div>
 </nav>
 <!-- Footer -->
-<footer class="row" style="border-top: 3px double var(--ink)">
+<footer class="row" style="padding-top: 16px; padding-bottom: 28px">
   <p class="side" aria-hidden="true"></p>
-  <div class="main mono mu" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 40px; text-transform: none; letter-spacing: .04em">
-    <span>© 2026 Kamlesh Waghela</span>
-    <span><a href="mailto:kam.waghela@gmail.com">Email</a> · <a href="https://github.com/kamwaghela?tab=repositories">GitHub</a> · <a href="https://www.linkedin.com/in/kamleshwaghela/">LinkedIn</a></span>
+  <div class="main">
+    <ul class="ends mono">
+      <li><a href="mailto:kam.waghela@gmail.com">Email</a></li>
+      <li><a href="https://github.com/kamwaghela?tab=repositories">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/kamleshwaghela/">LinkedIn</a></li>
+      <li><p class="mu">© 2026 Kamlesh Waghela</p></li>
+    </ul>
   </div>
 </footer>
 
