@@ -31,6 +31,29 @@ HEAD_EXTRA = (
 )
 
 
+# Tablets get the full desktop layout, scaled to fit the screen. Phones, desktops and an iPad
+# app window narrower than 700px keep the normal responsive behaviour.
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+TABLET = (
+    "<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>\n"
+    "<script>\n"
+    "(function () {\n"
+    "  var full = 1240, m = document.querySelector('meta[name=viewport]');\n"
+    "  if (!m || !(navigator.maxTouchPoints > 1) || Math.min(screen.width, screen.height) < 700) return;\n"
+    "  function fit() {\n"
+    "    var w = window.innerWidth;\n"
+    "    if (w >= 700 && w < full) m.setAttribute('content', 'width=' + full);\n"
+    "  }\n"
+    "  fit();\n"
+    "  window.addEventListener('orientationchange', function () {\n"
+    "    m.setAttribute('content', 'width=device-width, initial-scale=1');\n"
+    "    setTimeout(fit, 150);\n"
+    "  });\n"
+    "})();\n"
+    "</script>"
+)
+
+
 def convert(name, title, desc, extra_script=""):
     t = (canvas / name).read_text(encoding="utf-8")
     t = t.replace('<script src="./support.js"></script>\n', "").replace('<script src="./support.js"></script>', "")
@@ -47,6 +70,9 @@ def convert(name, title, desc, extra_script=""):
         t = t.replace(a, b)
     t = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", t, count=1)
     t = t.replace("</title>", "</title>\n" + HEAD_EXTRA.format(desc=desc), 1)
+    if t.count(VIEWPORT) != 1:
+        raise SystemExit(f"{name}: expected one viewport tag")
+    t = t.replace(VIEWPORT, VIEWPORT + "\n" + TABLET, 1)
     if extra_script:
         t = t.replace("</body>", extra_script + "\n</body>", 1)
     leftovers = re.findall(r"\{\{.*?\}\}", t)

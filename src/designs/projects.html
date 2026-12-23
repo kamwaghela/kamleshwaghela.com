@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>
+(function () {
+  var full = 1240, m = document.querySelector('meta[name=viewport]');
+  if (!m || !(navigator.maxTouchPoints > 1) || Math.min(screen.width, screen.height) < 700) return;
+  function fit() {
+    var w = window.innerWidth;
+    if (w >= 700 && w < full) m.setAttribute('content', 'width=' + full);
+  }
+  fit();
+  window.addEventListener('orientationchange', function () {
+    m.setAttribute('content', 'width=device-width, initial-scale=1');
+    setTimeout(fit, 150);
+  });
+})();
+</script>
 <title>Projects · Kamlesh Waghela</title>
 <meta name="description" content="Projects by Kamlesh Waghela: Postcode Lookup and Objectory.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
