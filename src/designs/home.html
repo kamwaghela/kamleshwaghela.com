@@ -57,15 +57,6 @@ ul,ol{padding:0;list-style:none}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-/* catalogue card */
-.card{position:relative;background:var(--card);border:3px double var(--ink);padding:0 24px;max-width:768px;
-  box-shadow:0 1px 0 rgba(30,36,51,.05),0 10px 18px -14px rgba(30,36,51,.35)}
-.card dl > div{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
-.card dl > div:last-child{border-bottom:0}
-.card dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.card dd{min-width:0}
-.hole{position:absolute;left:50%;bottom:10px;width:12px;height:12px;margin-left:-6px;border:1px solid #C9BBA6;border-radius:50%;background:var(--paper)}
-
 /* featured no. 02: Objectory delivery pipeline */
 .wip{display:inline-flex;align-items:center;gap:8px;color:var(--ink);white-space:nowrap}
 .fd-note{display:flex;align-items:baseline;gap:8px;margin-top:10px;padding:6px 10px;border:1px dashed #B9AD99;border-radius:3px;font-size:11px !important;line-height:16px !important;letter-spacing:.03em !important;text-transform:none !important;color:var(--muted);max-width:520px}
@@ -375,6 +366,64 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   .pl .up{display:none}.pl .up + .lab{margin-top:26px}
   .pl .b{padding-top:10px}
 }
+/* catalogue card: a ticket in ink on paper */
+.k3{position:relative;max-width:768px;background:var(--card);border:1px solid var(--ink)}
+.kx{display:flex;justify-content:space-between;gap:12px;font:400 11px/20px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kx b{font-weight:400;color:var(--ink)}
+.k3{display:grid;grid-template-columns:minmax(0,1fr) 176px;border-radius:8px;box-shadow:0 14px 22px -18px rgba(30,36,51,.5)}
+.k3 .l{padding:18px 28px 24px}
+.k3 .kn{margin:14px 0 0 -3px;font-weight:300;font-size:60px;line-height:68px;letter-spacing:-.04em;white-space:nowrap}
+.k3 .rt{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;column-gap:16px;align-items:end;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.k3 small{display:block;font:400 10.5px/16px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.k3 .rt strong{display:block;font-weight:400;font-size:27px;line-height:34px;letter-spacing:-.02em;white-space:nowrap}
+.k3 .rt i{display:block;height:34px;position:relative;grid-column:2;grid-row:1}
+.k3 .rt i::before{content:"";position:absolute;left:0;right:2px;top:18px;border-top:1.4px solid var(--ink)}
+.k3 .rt i::after{content:"";position:absolute;right:2px;top:14px;width:8px;height:8px;border:solid var(--ink);border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
+.k3 .cr{grid-column:2;grid-row:1;justify-self:center;position:relative;top:-2px;padding:0 10px;background:var(--card);font-size:17.5px;line-height:30px;font-style:italic;white-space:nowrap}
+.k3 .r{position:relative;padding:18px 20px 22px;border-left:1.5px dashed var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.k3 .r span{display:block;font-size:21px;line-height:28px;letter-spacing:-.01em}
+.k3 .r .n span{margin:4px 0 0 -3px;font-weight:300;font-size:64px;line-height:60px;letter-spacing:-.045em}
+.k3 .r::before,.k3 .r::after{content:"";position:absolute;left:-10px;width:18px;height:9px;background:var(--paper);border:1px solid var(--ink)}
+.k3 .r::before{top:-1px;border-top:0;border-radius:0 0 9px 9px}
+.k3 .r::after{bottom:-1px;border-bottom:0;border-radius:9px 9px 0 0}
+.k3+.tabs a[aria-current]{box-shadow:inset 0 -4px 0 var(--ink)}
+.k3+.tabs a:hover{background:var(--line)}
+.k3+.tabs a[aria-current]::before{display:none}
+@media (min-width:1181px){
+.k3{margin-left:-16px;max-width:931px;grid-template-columns:minmax(0,1fr) 190px}
+.k3 .l{padding-left:15px}
+.k3 .kn{font-size:66px;line-height:74px}
+.k3 .r{padding-left:24px}
+.k3+.tabs{padding-left:0}
+}
+@media (min-width:761px) and (max-width:980px){
+.k3{grid-template-columns:minmax(0,1fr) 128px}
+.k3 .l{padding:16px 18px 18px}
+.k3 .kn{font-size:clamp(38px,5.4vw,50px);line-height:1.15}
+.k3 .cr{grid-column:1/-1;grid-row:2;justify-self:start;top:0;padding:4px 0 0}
+.k3 .r{padding:16px 14px}
+.k3 .r span{font-size:19px;white-space:nowrap}
+.k3 .r .n span{font-size:54px}
+}
+@media (max-width:760px){
+.k2 .kx span{display:none}
+.k2 .kx{justify-content:flex-end}
+.k3{grid-template-columns:minmax(0,1fr)}
+.k3 .l{padding:14px 18px 16px}
+.k3 .kn{margin-top:8px;font-size:clamp(38px,11.6vw,56px);line-height:1.12}
+.k3 .rt{margin-top:14px;padding-top:12px;column-gap:10px;grid-template-columns:auto minmax(24px,1fr) auto}
+.k3 .rt strong{font-size:22px;line-height:30px}
+.k3 .rt i{height:30px}
+.k3 .rt i::before{top:15px}
+.k3 .rt i::after{top:11px}
+.k3 .cr{grid-column:1/-1;grid-row:2;justify-self:start;top:0;padding:0;margin-top:6px;color:var(--muted)}
+.k3 .r{flex-direction:row;align-items:flex-end;border-left:0;border-top:1.5px dashed var(--ink);padding:13px 18px 14px}
+.k3 .r span{font-size:18px;line-height:24px}
+.k3 .r .n span{margin-top:0;font-size:42px;line-height:40px}
+.k3 .r::before,.k3 .r::after{top:-10px;bottom:auto;width:9px;height:18px;border:1px solid var(--ink)}
+.k3 .r::before{left:-1px;border-left:0;border-radius:0 9px 9px 0}
+.k3 .r::after{left:auto;right:-1px;border-right:0;border-radius:9px 0 0 9px}
+}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
@@ -396,18 +445,9 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   </div>
   <div class="vr"></div>
   <div class="main">
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; height: 36px; border-bottom: 1px solid var(--ink)">
-        <span class="mono mu" style="font-size: 11px">Catalogue card · Portfolio</span>
-        <span class="mono no" style="font-size: 11px">No. 001</span>
-      </div>
-      <dl>
-        <div style="padding: 18px 0 14px"><dt>Name</dt><dd class="nm" style="font-size: 44px; line-height: 48px; letter-spacing: -0.02em">Kamlesh Waghela</dd></div>
-        <div><dt>Subject</dt><dd style="font-size: 22px; font-style: italic">From SDET to AI engineering, testing at the core</dd></div>
-        <div class="last" style="padding-bottom: 36px"><dt>Location</dt><dd class="mono st" style="letter-spacing: .06em; text-transform: none; font-size: 13px; padding-right: 168px">London, UK</dd></div>
-      </dl>
-      <span class="hole" aria-hidden="true"></span>
-    </div>
+    <div class="k3"><div class="l"><div class="kx"><span>Catalogue card · Portfolio</span></div><p class="kn">Kamlesh Waghela</p>
+<div class="rt"><div><small>From</small><strong>SDET</strong></div><i aria-hidden="true"></i><p class="cr">testing at the core</p><div class="to"><small>To</small><strong>AI engineering</strong></div></div></div>
+<div class="r"><div class="n"><small>No.</small><span>001</span></div><div><small>Location</small><span>London, UK</span></div></div></div>
     <nav aria-label="Main" class="tabs">
       <a href="/#work" aria-current="page">Work</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/now/">Now</a>
     </nav>
