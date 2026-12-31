@@ -494,6 +494,23 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 @keyframes fade{from{opacity:0}}
 @keyframes nudge{50%{transform:translateY(3px)}}
 @keyframes go{0%{transform:translateX(63px);opacity:1}10%{transform:translateX(111px)}30%{transform:translateX(279px)}50%{transform:translateX(447px)}70%{transform:translateX(615px)}90%,99%{transform:translateX(783px);opacity:1}100%{transform:translateX(783px);opacity:0}}
+/* ticket stub: how I work, and where I go next */
+.k3 .pd small{display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
+.k3 .pd svg{width:17px;height:17px}
+.k3 .pd p{margin:8px 0 0;font-weight:300;font-size:27px;line-height:31px;letter-spacing:-.03em;white-space:nowrap}
+.k3 .pd .nx{padding-top:10px;border-top:1px solid var(--line)}
+.k3 .pd .nx span{font-size:20px;line-height:25px;white-space:nowrap}
+.k3 .pd em{display:block;font-size:14.5px;line-height:18px;color:var(--muted)}
+@media (max-width:1180px){.k3 .pd{padding-left:16px;padding-right:12px}}
+@media (min-width:761px) and (max-width:980px){.k3{grid-template-columns:minmax(0,1fr) 148px}.k3 .pd{padding:16px 10px 16px 14px}.k3 .pd p{font-size:25px;line-height:29px}.k3 .pd .nx span{font-size:17px;line-height:23px}}
+@media (max-width:760px){
+.k3 .pd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:start;padding:14px 18px 14px}
+.k3 .pd small{justify-content:flex-start;gap:7px}.k3 .pd svg{width:14px;height:14px}
+.k3 .pd p{margin-top:3px;font-size:21px;line-height:24px}
+.k3 .pd .nx{padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line);align-self:stretch}
+.k3 .pd .nx span{margin-top:3px;font-size:18px;line-height:24px}.k3 .pd em{line-height:20px}
+}
+@media (max-width:350px){.k3 .pd{gap:0 10px}.k3 .pd .nx{padding-left:12px}.k3 .pd .nx span{font-size:16.5px}}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
@@ -517,7 +534,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   <div class="main">
     <div class="k3"><div class="l"><div class="kx"><span>Catalogue card · Portfolio</span></div><p class="kn">Kamlesh Waghela</p>
 <div class="rt"><div><small>From</small><strong>SDET</strong></div><i aria-hidden="true"></i><p class="cr">testing at the core</p><div class="to"><small>To</small><strong>AI engineering</strong></div></div></div>
-<div class="r"><div class="n"><small>No.</small><span>001</span></div><div><small>Location</small><span>London, UK</span></div></div></div>
+<div class="r pd"><div><small>How I work <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--rose)"/><path d="M7 12.400l3.400 3.500 6.400-7.200" fill="none" stroke="#FBF9F4" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></small><p>Test it.<br>Build it.<br>Prove it.</p></div><div class="nx"><small>Departs Feb 2027</small><span>Cambridge PACE</span><em>AI Engineering</em></div></div></div>
     <nav aria-label="Main" class="tabs">
       <a href="/#work" aria-current="page">Work</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/now/">Now</a>
     </nav>
