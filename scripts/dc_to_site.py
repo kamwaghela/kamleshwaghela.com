@@ -96,8 +96,8 @@ home_script = (
 pages = {
     "home.html": convert(
         "Main.dc.html",
-        "Kamlesh Waghela · From SDET to AI engineering",
-        "Kamlesh Waghela, an SDET in London moving into AI engineering, with testing at the core.",
+        "Kamlesh Waghela · SDET to AI test engineer",
+        "Kamlesh Waghela, an SDET in London with 22 years in testing, learning how AI is built so I can test it better.",
         home_script,
     ),
     "postcode-lookup.html": convert(
@@ -113,7 +113,7 @@ pages = {
     "about.html": convert(
         "About.dc.html",
         "About · Kamlesh Waghela",
-        "About Kamlesh Waghela: twenty-two years in software testing, moving into AI engineering.",
+        "About Kamlesh Waghela: twenty-two years in software testing, now learning AI engineering to test AI systems better.",
     ),
     "now.html": convert(
         "Now.dc.html",
