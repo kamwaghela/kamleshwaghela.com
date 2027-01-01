@@ -97,7 +97,7 @@ pages = {
     "home.html": convert(
         "Main.dc.html",
         "Kamlesh Waghela · SDET to AI test engineer",
-        "Kamlesh Waghela, an SDET in London with 22 years in testing, learning how AI is built so I can test it better.",
+        "Kamlesh Waghela, an SDET in London with 22 years in testing, learning how AI is built to test it better.",
         home_script,
     ),
     "postcode-lookup.html": convert(
