@@ -5,6 +5,7 @@ Writes src/designs/{home,projects,postcode-lookup,now,about}.html, which the Ast
 """
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 canvas = Path(sys.argv[1])
@@ -66,6 +67,13 @@ def convert(name, title, desc, extra_script=""):
     t = t.replace('ref="{{ setCanvas }}"', 'id="mini"')
     t = t.replace('src="profile.jpg"', 'src="/profile.jpg"')
     t = t.replace('onClick="{{ reveal }}"', 'id="reveal"').replace("{{ tapeLabel }}", "reveal me")
+    # the footer year follows the visitor's clock; the build year shows if scripts are off
+    t = t.replace("{{ year }}", f'<span id="year">{date.today().year}</span>')
+    t = t.replace(
+        "</body>",
+        "<script>document.getElementById('year').textContent = new Date().getFullYear();</script>\n</body>",
+        1,
+    )
     for a, b in LINKS:
         t = t.replace(a, b)
     t = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", t, count=1)
