@@ -240,6 +240,47 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
 .k4 .rt em{order:9;flex:0 0 100%}
 .k4 .rt i:not(.h){display:none}
 }
+/* the route, labelled as on Home: today, growing into, and why */
+.k4 .rt.g{display:grid;grid-template-columns:auto minmax(12px,1fr) auto minmax(12px,1fr) auto;gap:0 9px;align-items:center;max-width:none;margin-top:6px}
+.k4 .rt.g small{grid-row:1;letter-spacing:.07em;line-height:15px;white-space:nowrap}
+.k4 .rt.g .e{grid-column:5}.k4 .rt.g span,.k4 .rt.g i,.k4 .rt.g .cr{grid-row:2}
+.k4 .rt.g .wy{grid-column:5;grid-row:3;justify-self:start;font-size:14.5px;line-height:18px}
+@media (min-width:981px){.k4 .hw b{font-size:26px;line-height:33px}.k4 .hw p{margin-top:8px}.k4 .hw .nx span{margin-top:8px}}
+@media (max-width:480px){
+.k4 .rt.g{grid-template-columns:auto minmax(20px,1fr) auto;font-size:clamp(17px,4.7vw,19px)}
+.k4 .rt.g .e{grid-column:3}.k4 .rt.g i.h{grid-column:2}
+.k4 .rt.g .cr{grid-column:1/-1;grid-row:3;justify-self:start;font-size:15px;line-height:22px}
+.k4 .rt.g .wy{grid-column:3;font-size:15px;line-height:22px}
+}
+@media (max-width:374px){.k4 .rt.g .cr,.k4 .rt.g .wy{font-size:14px}}
+@media (max-width:359px){.k4 .rt.g .wy{grid-column:1/-1;grid-row:4;line-height:19px}}
+/* one set of edges: every box is 931px wide, and text and rules sit 16px inside it on both sides */
+@media (min-width:1181px){
+.main{padding-right:clamp(17px,calc(100vw - 1164px),36px)}
+.k3,.k4,.tk,.feat,.fig,.tools{width:931px;max-width:none !important;margin-left:-16px}
+.k4,.fig,.tools{margin-left:-15px}
+.feat{padding-left:13px;padding-right:13px}
+.main > ol:not(.steps),.main > dl:not(.tools),.stats{max-width:none !important}
+.ab-body{max-width:none}.ab-body p{max-width:820px}
+.print{right:0 !important}
+.tools > div:first-child{padding-left:14px}
+}
+@media (min-width:761px) and (max-width:1180px){
+.wrap{padding-left:24px;padding-right:24px}
+.k3,.k4,.tk,.feat,.fig,.tools,.ab-body,.ab-else,.stats,.facts,.plist{max-width:none !important}
+}
+@media (min-width:761px) and (max-width:899px){.wrap{padding-left:12px;padding-right:12px}.main{padding-left:24px}}
+.mo.rl{max-width:none}
+/* case study: the list, notes and pager rules share those edges too */
+.steps{max-width:none !important}.steps li > :last-child{max-width:60ch}
+nav.row[aria-label="More projects"]{border-top:0 !important}
+.pager{position:relative}.pager::before{content:"";position:absolute;top:0;right:0;left:0;border-top:1px solid var(--ink)}
+@media (min-width:761px){
+p.main{max-width:none !important;margin-left:48px;padding-left:0;padding-right:0}
+.pager::before{left:48px}
+}
+@media (min-width:761px) and (max-width:899px){p.main{margin-left:24px}.pager::before{left:24px}}
+@media (min-width:1181px){p.main{margin-right:clamp(17px,calc(100vw - 1164px),36px)}.pager::before{right:clamp(17px,calc(100vw - 1164px),36px)}}
 </style>
 
 <div class="pg" style="--ink: #1E2433; --accent: #E8B4B0">
@@ -260,7 +301,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -.36em 0 var(--accent);pad
   </div>
   <div class="main">
     <div class="k4"><div class="l"><div class="kt"><small>Portfolio · Projects · No. 01</small><small class="loc">London, UK</small></div>
-<div class="kb"><a class="kn" href="/">Kamlesh Waghela</a><p class="rt"><span>SDET</span><i aria-hidden="true"></i><em>learning how AI is built</em><i class="h" aria-hidden="true"></i><span>AI test engineer</span></p></div></div>
+<div class="kb"><a class="kn" href="/">Kamlesh Waghela</a><div class="rt g"><small>Today</small><small class="e">Growing into</small><span>SDET</span><i aria-hidden="true"></i><em class="cr">learning how AI is built</em><i class="h" aria-hidden="true"></i><span class="e">AI test engineer</span><em class="wy">to do my job better</em></div></div></div>
 <div class="r hw"><div><small>How I work <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--rose)"/><path d="M7 12.400l3.400 3.500 6.400-7.200" fill="none" stroke="#FBF9F4" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></small><p><b>Test it.</b> <b>Build it.</b> <b>Prove it.</b></p></div><div class="nx"><small>Starts Feb 2027</small><span>Cambridge PACE</span><em>AI Engineering</em></div></div></div>
     <nav aria-label="Main" class="tabs">
       <a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/about/">About</a><a href="/now/">Now</a>
